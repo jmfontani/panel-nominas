@@ -28,8 +28,9 @@ contenido.
 
 En [`demo/`](demo/) hay 140 recibos ficticios —diez años, catorce pagos al año, tres
 empresas, un ascenso, un mes de baja, atrasos y salario en especie— para probar el panel
-sin usar nóminas reales. Arrastra la carpeta `demo/nominas/` completa a la zona de carga
-y en unos segundos tienes el panel entero. El caso está descrito en
+sin usar nóminas reales. El botón **Cargar la demo** los mete en un clic, sin descargar
+nada: van incrustados en el propio `index.html`. También puedes arrastrar la carpeta
+`demo/nominas/` completa a la zona de carga si prefieres probar el lector con los PDF. El caso está descrito en
 [`demo/LEEME.md`](demo/LEEME.md) y el generador (`demo/generar_demo.py`) permite cambiar
 salarios o añadir años.
 

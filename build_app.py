@@ -46,11 +46,17 @@ def main():
         serie = {}
         print("aviso: no hay ipc.json; el panel saldrá sin ajuste por inflación")
 
+    ruta_demo = os.path.join(APP, "demo", "datos_demo_app.json")
+    demo = "[]"
+    if os.path.exists(ruta_demo):
+        demo = open(ruta_demo, encoding="utf-8").read()
+
     html = (plantilla
             .replace("__PDFJS__", lib)
             .replace("__PARSER__", parser)
             .replace("__WORKER_B64__", worker)
-            .replace("__IPC__", json.dumps(serie, separators=(",", ":"))))
+            .replace("__IPC__", json.dumps(serie, separators=(",", ":")))
+            .replace("__DEMO__", demo))
     destino = os.path.join(APP, "index.html")
     open(destino, "w", encoding="utf-8").write(html)
     print("escrito", destino, "·", round(len(html) / 1024 / 1024, 2), "MB")

@@ -36,9 +36,13 @@ A lo largo de los diez años el panel debería enseñar:
 
 ## Cómo usarlo
 
-Arrastra la carpeta `nominas/` completa a la zona de carga del panel: acepta
-selección múltiple y también carpetas. Los 140 ficheros se leen en el navegador y
-las gráficas quedan construidas sin tocar ningún servidor.
+La vía rápida es el botón **Cargar la demo** del panel: los 140 recibos van
+incrustados en la aplicación, así que aparecen en un clic y sin conexión.
+
+Si lo que quieres es probar el lector de PDF, arrastra la carpeta `nominas/`
+completa a la zona de carga: acepta selección múltiple y carpetas. Los 140
+ficheros se leen en el navegador y las gráficas quedan construidas sin tocar
+ningún servidor.
 
 Los nombres de fichero llevan el periodo (`2023-04_...`), pero el panel no los
 usa: el periodo se saca del contenido de cada recibo.
