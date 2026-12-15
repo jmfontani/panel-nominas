@@ -86,13 +86,30 @@
     ["otros", []]
   ];
 
+  function claveDeduccion(etiqueta) {
+    const t = normaliza(etiqueta);
+    if (/irpf|impuesto|retencion/.test(t)) return "irpf";
+    if (/solidar/.test(t)) return "solidaridad";
+    if (/\bmei\b|equidad/.test(t)) return "mei";
+    if (/contingencias?|contigencias?|^c\.?\s?c\b|^cc\b/.test(t)) return "cc";
+    if (/desempleo|\bparo\b/.test(t)) return "desempleo";
+    if (/formacion|^f\.?\s?p\b|^fp\b/.test(t)) return "formacion";
+    if (/at y ep|at\/ep|accidentes/.test(t)) return "atep";
+    if (/fogasa|garantia salarial/.test(t)) return "fogasa";
+    if (/seguro|medico|especie/.test(t)) return "seguro_medico";
+    if (/anticipo|prestamo|credito/.test(t)) return "anticipo";
+    return "otro";
+  }
+
   function categoriaConcepto(etiqueta, esDeduccion) {
     const t = normaliza(etiqueta);
     if (esDeduccion) {
-      if (/irpf|impuesto|retencion/.test(t)) return "irpf";
-      if (/contingencia|desempleo|formacion|fogasa|at y ep|solidarid|aportacion|cotizacion|seguridad social/.test(t)) return "ss";
-      if (/seguro medico/.test(t)) return "seguro_medico";
-      if (/anticipo|prestamo|credito/.test(t)) return "anticipo";
+      const c = claveDeduccion(etiqueta);
+      if (c === "irpf") return "irpf";
+      if (c === "cc" || c === "desempleo" || c === "formacion" || c === "atep" ||
+          c === "fogasa" || c === "mei" || c === "solidaridad") return "ss";
+      if (c === "seguro_medico") return "seguro_medico";
+      if (c === "anticipo") return "anticipo";
       return "otros_ded";
     }
     for (const par of CATEGORIAS) {
@@ -171,8 +188,9 @@
   // ---------------------------------------------------------------- PDF
   function nuevoRecibo() {
     return {
-      periodo: null, devengos: [], deducciones: {}, bruto: null, deduccionesTotal: null,
-      neto: null, ss: null, irpf: null, irpfPct: null, baseSS: null, avisos: []
+      periodo: null, devengos: [], deducciones: {}, detalleDed: [], bruto: null,
+      deduccionesTotal: null, neto: null, ss: null, irpf: null, irpfPct: null,
+      baseSS: null, avisos: []
     };
   }
 
@@ -254,10 +272,15 @@
           }
         } else if (fase === "ded") {
           if (!etiqueta) continue;
+          if (/^total/.test(t)) continue;
           const imp = importeCol(importes, cols, "importe");
           const valor = imp != null ? imp : importes[0].valor;
           const cat = categoriaConcepto(etiqueta, true);
           r.deducciones[cat] = (r.deducciones[cat] || 0) + valor;
+          const minImp = Math.min.apply(null, importes.map(i => i.x));
+          const tipo = fila.items.filter(i => RE_PCT.test(i.s.trim()) && (i.x + (i.w || 0)) < minImp - 8)[0];
+          r.detalleDed.push({ etiqueta: etiqueta, valor: valor, cat: cat,
+            clave: claveDeduccion(etiqueta), pct: tipo ? aNumero(tipo.s) : null });
         }
       }
     });
@@ -326,6 +349,8 @@
       if (/famil|deduccion transport/.test(normaliza(et))) {
         const cat = categoriaConcepto(et, true);
         r.deducciones[cat] = (r.deducciones[cat] || 0) + valor;
+        r.detalleDed.push({ etiqueta: et, valor: valor, cat: cat,
+          clave: claveDeduccion(et), pct: null });
       } else {
         r.devengos.push({ etiqueta: et, valor: valor, atrasos: null });
       }
@@ -357,11 +382,11 @@
     }
     if (!filas.length) return null;
     const r = {
-      periodo: detectaPeriodo(texto), devengos: [], deducciones: {}, bruto: null,
+      periodo: detectaPeriodo(texto), devengos: [], deducciones: {}, detalleDed: [], bruto: null,
       deduccionesTotal: null, neto: null, ss: null, irpf: null, irpfPct: null,
       baseSS: null, avisos: []
     };
-    let especie = false, enDed = false;
+    let especie = false, enDed = false, fin = false;
     const RE_NUM = /(-?\d{1,3}(?:\.\d{3})*,\d{2}-?)\s*$/;
     const RE_PAR = /^(.*?)\s{2,}(-?\d{1,3}(?:\.\d{3})*,\d{2}-?)$/;
 
@@ -386,25 +411,34 @@
         if (/total aportacion/.test(li) && m2) r.ss = aNumero(m2[1]);
         continue;
       }
-      if (/liquido/.test(ld)) { const m = der.match(RE_NUM); r.neto = m ? aNumero(m[1]) : null; continue; }
+      if (/liquido/.test(ld)) { const m = der.match(RE_NUM); r.neto = m ? aNumero(m[1]) : null; fin = true; continue; }
       if (/total aportacion/.test(li)) { const m = izq.match(RE_NUM); r.ss = m ? aNumero(m[1]) : null; continue; }
 
+      if (fin) continue;
       if (enDed && der) {
         const m = der.match(RE_PAR);
         if (m && !/^(total|base|liquido|irpf|20\d\d)/i.test(m[1].trim())) {
           const cat = categoriaConcepto(m[1], true);
-          r.deducciones[cat] = (r.deducciones[cat] || 0) + aNumero(m[2]);
+          const v = aNumero(m[2]);
+          r.deducciones[cat] = (r.deducciones[cat] || 0) + v;
+          const p = der.match(/(\d{1,2},\d{2})\s*%/);
+          r.detalleDed.push({ etiqueta: m[1].trim(), valor: v, cat: cat,
+            clave: claveDeduccion(m[1]), pct: p ? aNumero(p[1]) : null });
         }
       }
       const etq = normaliza(izq.split(/\s{2,}/)[0] || "");
-      if (/^(c\.c|cc|desempleo|f\.p|fp|contingencias|formacion|solidaria|at y ep)/.test(etq)) continue;
+      if (!enDed && /^(c\.c|cc|desempleo|f\.p|fp|contingencias|formacion|solidaria|at y ep)/.test(etq)) continue;
       const m = izq.match(RE_PAR);
       if (!m) continue;
-      const etiqueta = m[1].trim(), valor = aNumero(m[2]);
+      const etiqueta = m[1].replace(/\s*\d{1,2},\d{2}\s*%\s*$/, "").replace(/\s+/g, " ").trim();
+      const valor = aNumero(m[2]);
       if (!enDed) r.devengos.push({ etiqueta: etiqueta, valor: valor, atrasos: null, especie: especie });
       else {
         const cat = categoriaConcepto(etiqueta, true);
         r.deducciones[cat] = (r.deducciones[cat] || 0) + valor;
+        const p = etiqueta.match(/(\d{1,2},\d{2})\s*%/);
+        r.detalleDed.push({ etiqueta: etiqueta, valor: valor, cat: cat,
+          clave: claveDeduccion(etiqueta), pct: p ? aNumero(p[1]) : null });
       }
     }
     return r;
@@ -417,7 +451,7 @@
     const cats = { salario_base: 0, antiguedad: 0, objetivos: 0, variable: 0, pagas: 0,
       atrasos: 0, dietas: 0, especie: 0, otros: 0 };
     let sumaTotal = 0, bruto = 0, ded = 0, neto = 0, ss = 0, irpf = 0, baseSS = null;
-    let pct = null, detalle = [];
+    let pct = null, detalle = [], detalleDed = [];
     const varios = lista.length > 1;
 
     for (const r of lista) {
@@ -430,6 +464,7 @@
         detalle.push({ etiqueta: d.etiqueta, valor: d.valor });
       }
       sumaTotal += suma;
+      if (r.detalleDed) detalleDed = detalleDed.concat(r.detalleDed);
       bruto += r.bruto || 0;
       ded += r.deduccionesTotal || 0;
       neto += r.neto || 0;
@@ -460,6 +495,7 @@
       conceptos: cats,
       sumaDevengos: Math.round(sumaTotal * 100) / 100,
       detalle: detalle,
+      detalleDed: detalleDed,
       recibos: lista.length,
       avisos: avisos
     };

@@ -79,6 +79,22 @@ code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:11.5px}
 .tag.warn{color:var(--dpo);border-color:var(--dpo)}
 .tag.ok{color:var(--neto);border-color:var(--neto)}
 .vacio{color:var(--dim)}
+.desglose .barra{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:14px 0 6px;background:var(--line)}
+.desglose .barra i{display:flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;
+  color:#fff;overflow:hidden;white-space:nowrap;font-weight:600}
+.desglose .escala{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-bottom:16px}
+.desglose .escala span{display:flex;align-items:center;gap:6px}
+.desglose .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.desglose .bloque{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.desglose .bloque h4{margin:0 0 2px;font-size:13px;font-weight:650}
+.desglose .bloque .cifra{font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.desglose .bloque .pct{font-size:11.5px;color:var(--mut);margin-bottom:8px}
+.desglose .bloque p{margin:0;font-size:12.5px;line-height:1.55;color:var(--tx)}
+.desglose table{width:100%;border-collapse:collapse;font-size:12px;margin:2px 0 8px}
+.desglose table th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);
+  font-weight:600;padding:3px 4px;border-bottom:1px solid var(--line)}
+.desglose table td{padding:4px;border-bottom:1px solid var(--line);vertical-align:top}
+.desglose table td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .guia{max-width:940px}
 .guia h3{font-size:13px;margin:22px 0 6px;font-weight:650;color:var(--tx);letter-spacing:.01em}
 .guia h3:first-of-type{margin-top:6px}
@@ -216,6 +232,11 @@ table.tabla-guia code{font-size:11px}
       <div class="ctrl"><select id="fanno"></select></div>
     </div>
     <div class="scroll"><table class="datos" id="tabla"></table></div>
+  </div>
+
+  <div class="card solo-con-datos" style="margin-top:16px">
+    <div class="top"><h2>Tu última nómina, línea a línea</h2></div>
+    <div id="desglose-nomina"></div>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -793,6 +814,7 @@ function render(){
     document.getElementById("nota-ipc").textContent="";
     notas();
     ejemploNomina();
+    desgloseNomina();
     return;
   }
 
@@ -1018,6 +1040,104 @@ function render(){
   tablaRecibos();
   notas();
   ejemploNomina();
+  desgloseNomina();
+}
+
+const DESTINO = {
+  cc: ["Contingencias comunes", "Enfermedad, maternidad y paternidad, jubilación y prestaciones familiares."],
+  desempleo: ["Desempleo", "La prestación por paro cuando dejas el trabajo."],
+  formacion: ["Formación profesional", "Cursos y formación para trabajadores."],
+  mei: ["MEI", "Mecanismo de equidad intergeneracional: refuerza la hucha de las pensiones."],
+  solidaridad: ["Cuota de solidaridad", "Sobre la parte del salario que supera la base máxima de cotización."],
+  atep: ["Accidentes de trabajo", "Daños sufridos trabajando; suele pagarlo solo la empresa."],
+  fogasa: ["Fondo de Garantía Salarial", "Salarios e indemnizaciones si la empresa no puede pagarlos."],
+  seguro_medico: ["Seguro médico", "Retribución en especie: se descuenta lo que adelanta la empresa por el seguro."],
+  anticipo: ["Anticipo", "Devolución de un anticipo o préstamo de la empresa."],
+  otro: ["Otras deducciones", "Conceptos varios descontados en el recibo."]
+};
+
+function desgloseNomina(){
+  const cont = document.getElementById("desglose-nomina");
+  if(!cont) return;
+  const orden = RECIBOS.slice().sort((a,b) =>
+    (a.anio*12 + a.mes) - (b.anio*12 + b.mes) || (a.archivo||"").localeCompare(b.archivo||""));
+  const conDetalle = orden.filter(r => (r.detalleDed||[]).some(d => d.clave === "cc" || d.clave === "desempleo"));
+  const r = conDetalle.length ? conDetalle[conDetalle.length-1]
+          : (orden.length ? orden[orden.length-1] : null);
+  if(!r){
+    cont.innerHTML = `<div class="nota">Carga un recibo —o pulsa «Cargar la demo»— y aquí verás
+      cómo se reparte el dinero de tu última nómina.</div>`;
+    return;
+  }
+  const bruto = r.bruto || 0, ss = r.ss || 0, irpf = r.irpf || 0;
+  const otras = Math.max(0, (r.deducciones || 0) - ss - irpf);
+  const neto = r.neto || 0;
+  const p = v => bruto ? v / bruto * 100 : 0;
+  const u1 = v => v.toLocaleString("es-ES", {minimumFractionDigits:1, maximumFractionDigits:1});
+  const lineas = (r.detalleDed || []).filter(d => d.clave !== "irpf" && d.clave !== "otro" || d.valor);
+  const cotiza = lineas.filter(d => ["cc","desempleo","formacion","mei","solidaridad","atep","fogasa"].includes(d.clave));
+  const resto = lineas.filter(d => !["cc","desempleo","formacion","mei","solidaridad","atep","fogasa"].includes(d.clave));
+  const sumaCot = cotiza.reduce((a,d)=>a+d.valor,0);
+
+  let html = `<div class="nota" style="margin-bottom:2px">${MES[r.mes-1]} de ${r.anio}` +
+    (r.recibos > 1 ? ` · ${r.recibos} recibos` : "") + ` · ${r.archivo || ""}</div>`;
+  html += `<div class="desglose">
+    <div class="barra">
+      ${ss ? `<i style="width:${p(ss)}%;background:var(--bruto)">${u1(p(ss))} %</i>` : ""}
+      ${irpf ? `<i style="width:${p(irpf)}%;background:var(--irpf)">${u1(p(irpf))} %</i>` : ""}
+      ${otras ? `<i style="width:${p(otras)}%;background:var(--otros)">${u1(p(otras))} %</i>` : ""}
+      <i style="width:${p(neto)}%;background:var(--neto)">${u1(p(neto))} %</i>
+    </div>
+    <div class="escala">
+      <span><i class="sw" style="background:var(--bruto)"></i>Seguridad Social</span>
+      <span><i class="sw" style="background:var(--irpf)"></i>Hacienda (IRPF)</span>
+      ${otras ? `<span><i class="sw" style="background:var(--otros)"></i>Otras deducciones</span>` : ""}
+      <span><i class="sw" style="background:var(--neto)"></i>A tu cuenta</span>
+    </div>
+    <div class="tres">`;
+
+  // bloque Seguridad Social
+  html += `<div class="bloque"><h4>Seguridad Social</h4>
+    <div class="cifra">${eur(ss)}</div>
+    <div class="pct">${u1(p(ss))} % del bruto${r.baseSS ? ` · base de ${eur(r.baseSS)}` : ""}</div>`;
+  if(cotiza.length){
+    html += `<table><thead><tr><th>Concepto</th><th class="n">Tipo</th><th class="n">Importe</th></tr></thead><tbody>` +
+      cotiza.map(d => {
+        const info = DESTINO[d.clave] || DESTINO.otro;
+        return `<tr><td>${info[0]}<div class="vacio" style="font-size:10.5px;line-height:1.4;margin-top:1px">${info[1]}</div></td>` +
+          `<td class="n">${d.pct!=null?num2(d.pct)+" %":"—"}</td><td class="n">${eur(d.valor)}</td></tr>`;
+      }).join("") + `</tbody></table>`;
+    if(Math.abs(sumaCot - ss) > 0.05){
+      html += `<p class="vacio" style="margin-top:6px">El recibo no desglosa ${eur(ss-sumaCot)} de esta cantidad.</p>`;
+    }
+  } else {
+    html += `<p>Este recibo no detalla las líneas de cotización; el importe es el total descontado.</p>`;
+  }
+  html += `</div>`;
+
+  // bloque Hacienda
+  html += `<div class="bloque"><h4>Hacienda (IRPF)</h4>
+    <div class="cifra">${eur(irpf)}</div>
+    <div class="pct">${u1(p(irpf))} % del bruto${r.irpfPct!=null?` · tipo aplicado ${num2(r.irpfPct)} %`:""}</div>
+    <p>No es el impuesto que pagas, sino un <b>pago a cuenta</b>: la empresa lo ingresa en Hacienda a tu
+    nombre cada mes. La cuenta se cierra en la declaración de la Renta, donde se ajusta con tus
+    circunstancias reales del año. Si te retuvieron de más, te devuelven; si de menos, pagas.</p></div>`;
+
+  // bloque neto
+  html += `<div class="bloque"><h4>A tu cuenta</h4>
+    <div class="cifra" style="color:var(--neto)">${eur(neto)}</div>
+    <div class="pct">${u1(p(neto))} % del bruto</div>
+    <p>Es el líquido que llega al banco: ${eur(bruto)} de bruto menos ${eur(ss)} de cotización y
+    ${eur(irpf + otras)} de retenciones y otras deducciones. La empresa ingresa además su parte de
+    cotización —en torno al 30 % de la base—, que no aparece en el recibo porque no sale de tu bolsillo.</p></div>`;
+
+  html += `</div>`;
+  if(resto.length){
+    html += `<div class="nota" style="margin-top:12px"><b>Otras deducciones de este recibo:</b> ` +
+      resto.map(d => `${d.etiqueta} ${eur(d.valor)}`).join(" · ") + `.</div>`;
+  }
+  html += `</div>`;
+  cont.innerHTML = html;
 }
 
 function ejemploNomina(){
