@@ -79,6 +79,26 @@ code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:11.5px}
 .tag.warn{color:var(--dpo);border-color:var(--dpo)}
 .tag.ok{color:var(--neto);border-color:var(--neto)}
 .vacio{color:var(--dim)}
+.guia{max-width:940px}
+.guia h3{font-size:13px;margin:22px 0 6px;font-weight:650;color:var(--tx);letter-spacing:.01em}
+.guia h3:first-of-type{margin-top:6px}
+.guia p{margin:0 0 10px;font-size:13px;line-height:1.65;color:var(--tx)}
+.guia p.apunte{font-size:12.5px;color:var(--mut)}
+.ejemplo{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:4px 0 14px}
+.ejemplo .linea{display:flex;justify-content:space-between;gap:16px;padding:3px 0;font-size:13px;font-variant-numeric:tabular-nums}
+.ejemplo .linea.total{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:650;font-size:14px}
+.ejemplo .linea .k{color:var(--mut)}
+.ejemplo .linea .v{white-space:nowrap}
+.ejemplo .barra{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 8px;background:var(--line)}
+.ejemplo .barra i{display:block;height:100%}
+table.tabla-guia{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 14px}
+table.tabla-guia th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);
+  font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.tabla-guia td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+table.tabla-guia td.c{text-align:center;white-space:nowrap}
+table.tabla-guia code{font-size:11px}
+.guia ol{margin:0 0 12px;padding-left:20px;font-size:13px;line-height:1.65}
+.guia ol li{margin-bottom:6px}
 .foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
 .foot>div{flex:1 1 300px}
 #zona{
@@ -196,6 +216,106 @@ code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:11.5px}
       <div class="ctrl"><select id="fanno"></select></div>
     </div>
     <div class="scroll"><table class="datos" id="tabla"></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="top"><h2>Entender tu nómina</h2></div>
+    <div class="guia">
+      <p>El recibo tiene dos mitades. Arriba, los <b>devengos</b>: todo lo que has generado en el
+      mes, concepto por concepto. Abajo, las <b>deducciones</b>: lo que se resta antes de pagarte,
+      que son esencialmente dos cosas, tu parte de la Seguridad Social y la retención de IRPF.
+      La diferencia es el <b>líquido</b>, el dinero que llega al banco. El bruto no es lo que
+      cuesta a la empresa ni el neto es lo que Hacienda te reconoce: cada cifra sirve para una
+      cosa distinta, y casi todas las dudas sobre una nómina salen de mezclarlas.</p>
+
+      <h3>De bruto a neto, con tu último recibo</h3>
+      <p class="apunte">Los importes de este ejemplo salen del último mes cargado, así que cambian
+      cuando añades nóminas.</p>
+      <div class="ejemplo" id="ejemplo-nomina"></div>
+
+      <h3>Los conceptos del devengo</h3>
+      <p>No todos los conceptos son iguales: unos son salario y otros compensan gastos, y eso
+      decide si cotizan y si tributan. Los tres primeros bloques del recibo oficial responden a
+      esa lógica: percepciones salariales, percepciones no salariales y, aparte, el salario en
+      especie.</p>
+      <table class="tabla-guia">
+        <thead><tr><th>Concepto</th><th>Qué es</th><th class="c">Cotiza</th><th class="c">Tributa</th></tr></thead>
+        <tbody>
+          <tr><td>Salario base</td><td>La retribución fija del puesto según convenio o contrato, sin complementos.</td><td class="c">Sí</td><td class="c">Sí</td></tr>
+          <tr><td>Antigüedad y plus de convenio</td><td>Complementos salariales ligados al tiempo en la empresa o al convenio colectivo.</td><td class="c">Sí</td><td class="c">Sí</td></tr>
+          <tr><td>Pagas extra</td><td>Dos pagas al año, en junio y diciembre o prorrateadas cada mes. Si se cobran aparte, la cotización va prorrateada en las mensualidades.</td><td class="c">Sí</td><td class="c">Sí</td></tr>
+          <tr><td>Objetivos, bonus, variable</td><td>Retribución condicionada a resultados o desempeño. Se imputa al año en que se cobra, no al año al que corresponde.</td><td class="c">Sí</td><td class="c">Sí</td></tr>
+          <tr><td>Atrasos</td><td>Salario de ejercicios anteriores que se paga ahora, normalmente por un convenio con efectos retroactivos.</td><td class="c">Sí</td><td class="c">Sí</td></tr>
+          <tr><td>Horas extraordinarias</td><td>Se cotizan con un tipo adicional sobre la base de contingencias profesionales.</td><td class="c">Sí</td><td class="c">Sí</td></tr>
+          <tr><td>Dietas y locomoción</td><td>No son salario: compensan gastos del trabajo. Exentas de IRPF y de cotización hasta los límites reglamentarios; por encima, el exceso sí tributa.</td><td class="c">No</td><td class="c">No*</td></tr>
+          <tr><td>Retribución en especie</td><td>Seguro médico, vale de comida, coche o vivienda. No es dinero pero tiene valor: cotiza por ese valor y tributa, con un ingreso a cuenta que suele adelantar la empresa.</td><td class="c">Sí</td><td class="c">Sí</td></tr>
+        </tbody>
+      </table>
+      <p class="apunte">* Las dietas están exentas hasta los límites que fija el reglamento de IRPF;
+      el exceso se suma al salario y tributa como cualquier retribución.</p>
+
+      <h3>La Seguridad Social: qué te descuentan y para qué</h3>
+      <p>La cotización se calcula multiplicando una <b>base</b> por un <b>tipo</b>. La base es
+      casi tu salario del mes más la parte proporcional de las pagas extra, con un mínimo y un
+      tope: en 2026 el máximo son <b>5.101,20 € al mes</b>, así que por encima de esa cifra no se
+      cotiza más aunque el sueldo sea mayor. Y el tipo se reparte entre empresa y trabajador: de
+      cada contingencia pagas una parte pequeña, y el resto lo pone la empresa sin que aparezca en
+      tu líquido.</p>
+      <table class="tabla-guia">
+        <thead><tr><th>Contingencia</th><th class="c">Empresa</th><th class="c">Tú</th><th>Para qué sirve</th></tr></thead>
+        <tbody>
+          <tr><td>Contingencias comunes</td><td class="c">23,60 %</td><td class="c">4,70 %</td><td>Enfermedad, maternidad o paternidad, jubilación y prestaciones por hijo a cargo.</td></tr>
+          <tr><td>Desempleo</td><td class="c">5,50 %</td><td class="c">1,55 %</td><td>La prestación por paro, y también el aval para formación y recolocación.</td></tr>
+          <tr><td>Formación profesional</td><td class="c">0,60 %</td><td class="c">0,10 %</td><td>Cursos y formación para trabajadores.</td></tr>
+          <tr><td>MEI</td><td class="c">0,75 %</td><td class="c">0,15 %</td><td>Mecanismo de equidad intergeneracional: refuerza la hucha de las pensiones. Sube una décima al año hasta 2029.</td></tr>
+          <tr><td>Accidentes de trabajo y enfermedad profesional</td><td class="c">tarifa de primas</td><td class="c">—</td><td>Cubre los daños sufridos trabajando. La paga solo la empresa, según el riesgo de su actividad.</td></tr>
+          <tr><td>Fondo de Garantía Salarial</td><td class="c">0,20 %</td><td class="c">—</td><td>Paga los salarios e indemnizaciones que la empresa no puede afrontar.</td></tr>
+        </tbody>
+      </table>
+      <p>Sumando su parte, <b>a ti te retienen el 6,50 %</b> de la base (contingencias comunes,
+      desempleo, formación y MEI) y <b>la empresa aporta en torno al 32 %</b> añadiendo su parte y
+      la tarifa de accidentes. Eso explica por qué un sueldo de 30.000 € brutos le cuesta a la
+      empresa cerca de 40.000 € y por qué el líquido no es «el bruto menos el IRPF»: entre medias
+      hay una cotización que no es un impuesto, sino un seguro que estás pagando y que te dará
+      derecho a pensión, paro y baja.</p>
+      <p class="apunte">Tipos de 2026 según la Seguridad Social (Orden PJC/297/2026 y RDL 3/2026).
+      Cambian cada año con los Presupuestos, y las horas extra y los contratos temporales tienen
+      tipos algo distintos.</p>
+
+      <h3>La retención de IRPF: un pago a cuenta</h3>
+      <p>Lo que te retienen cada mes <b>no es el impuesto que pagas</b>, sino un adelanto. La
+      empresa calcula un porcentaje a partir de tu previsión de ingresos anuales, tu situación
+      familiar y las reducciones que te correspondan, y lo aplica a la base sujeta a retención
+      —el salario menos la cotización y las dietas exentas—. El resultado se ingresa en Hacienda
+      a tu nombre mes a mes.</p>
+      <p>De ahí salen casi todas las sorpresas. Si cambias de empresa a mitad de año, las dos
+      aplican su propio cálculo y la suma suele quedarse corta o pasarse. Si cobras una paga
+      extra, el porcentaje no cambia pero la retención de ese mes sube porque la base es mayor. Y
+      si tienes un bonus grande en diciembre, se retiene al tipo que correspondía a tu previsión,
+      no al que te tocará con ese ingreso extra. Todo eso se ajusta después en la declaración de
+      la Renta: si te retuvieron de más, te devuelven; si de menos, pagas. La retención es, en ese
+      sentido, una cuenta a cuenta.</p>
+      <p>Por debajo de ciertos umbrales de ingresos anuales no se retiene nada, y esos umbrales
+      dependen de la situación familiar y del número de hijos. Por eso dos personas con el mismo
+      sueldo pueden tener retenciones distintas, y no es un error de la empresa.</p>
+
+      <h3>Cuatro comprobaciones para detectar un error</h3>
+      <ol>
+        <li><b>El líquido cuadra.</b> Bruto menos el total a deducir debe dar exactamente el
+        líquido a percibir. Si falla por céntimos suele ser un redondeo; si falla por euros, hay
+        algo mal.</li>
+        <li><b>La suma de conceptos cuadra con el bruto.</b> Los importes de las líneas de
+        devengos deben sumar el total devengado. Aquí es donde se cuelan los conceptos que se
+        quedan fuera del recibo.</li>
+        <li><b>La base de cotización tiene sentido.</b> Debe parecerse a tu salario mensual más
+        la prorrata de pagas extra, y no superar el tope de 5.101,20 € al mes. Si es muy inferior
+        a tu sueldo, revisa si te están cotizando por debajo de lo que cobras.</li>
+        <li><b>El tipo de IRPF es estable.</b> Debe moverse poco de un mes a otro dentro del
+        mismo año. Si cambia sin que haya cambiado tu situación, pregunta por qué.</li>
+      </ol>
+      <p class="apunte">Esta explicación es orientativa y no sustituye a tu convenio ni al
+      criterio de la Agencia Tributaria. Los tipos y topes citados son los de 2026.</p>
+    </div>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -1209,6 +1329,7 @@ function render(){
     document.getElementById("tabla-recibos").innerHTML="";
     document.getElementById("nota-ipc").textContent="";
     notas();
+    ejemploNomina();
     return;
   }
 
@@ -1433,6 +1554,54 @@ function render(){
 
   tablaRecibos();
   notas();
+  ejemploNomina();
+}
+
+function ejemploNomina(){
+  const cont = document.getElementById("ejemplo-nomina");
+  if(!cont) return;
+  const normales = MESES.filter(x => (x.ss || 0) > 0 && (x.baseSS || 0) > 0);
+  const m = normales.length ? normales[normales.length - 1]
+          : (MESES.length ? MESES[MESES.length - 1] : null);
+  if(!m){
+    cont.innerHTML = `<div class="nota">Carga una nómina —o pulsa «Cargar la demo»— y aquí
+      aparecerá el desglose con tus propias cifras.</div>`;
+    return;
+  }
+  const bruto = m.bruto || 0, ss = m.ss || 0, irpf = m.irpf || 0, neto = m.neto || 0;
+  const parte = v => bruto ? v / bruto * 100 : 0;
+  const pctSS = m.baseSS ? (ss / m.baseSS * 100) : null;
+  const baseIRPF = bruto - ss;
+  const esUltimo = MESES.length && m === MESES[MESES.length - 1];
+  const cabecera = `${MES[m.m-1]} de ${m.y}` +
+    (m.n > 1 ? ` · ${m.n} recibos sumados` : "") +
+    (esUltimo ? "" : ` · el último mes con cotización, para que el ejemplo se lea entero`);
+  const filas = [
+    ["Bruto: todo lo que has devengado", eur(bruto), ""],
+    ["Tu cotización a la Seguridad Social",
+      "−" + eur(ss),
+      pctSS != null ? `${num2(pctSS)} % de una base de ${eur(m.baseSS)}` : ""],
+    ["Retención de IRPF",
+      "−" + eur(irpf),
+      m.irpfPct != null ? `${num2(m.irpfPct)} % sobre ${eur(baseIRPF)}` : ""],
+  ];
+  let html = `<div class="nota" style="margin-bottom:8px">${cabecera}</div>`;
+  html += filas.map(([k, v, d]) =>
+    `<div class="linea"><span class="k">${k}${d ? ` <span class="vacio" style="font-size:11.5px">· ${d}</span>` : ""}</span><span class="v">${v}</span></div>`).join("");
+  html += `<div class="barra">
+      <i style="width:${parte(ss)}%;background:var(--bruto)" title="cotización"></i>
+      <i style="width:${parte(irpf)}%;background:var(--irpf)" title="IRPF"></i>
+      <i style="width:${parte(neto)}%;background:var(--neto)" title="neto"></i>
+    </div>`;
+  html += `<div class="linea total"><span class="k">Líquido a percibir</span><span class="v">${eur(neto)}</span></div>`;
+  const porBase = (m.baseSS && m.baseSS > m.bruto)
+    ? " La base de cotización supera al bruto del mes porque incluye la parte proporcional de las pagas extra."
+    : "";
+  const u1 = v => v.toLocaleString("es-ES", {minimumFractionDigits:1, maximumFractionDigits:1});
+  html += `<div class="nota" style="margin-top:10px">De cada 100 € brutos, ${u1(parte(ss))} € van a la ` +
+    `Seguridad Social, ${u1(parte(irpf))} € a Hacienda como pago a cuenta y ${u1(parte(neto))} € ` +
+    `llegan a tu cuenta.${porBase}</div>`;
+  cont.innerHTML = html;
 }
 
 function tablaMensual(filtro){

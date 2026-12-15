@@ -43,6 +43,9 @@ salarios o añadir años.
 - **Composición del devengo**: salario base, antigüedad, objetivos/bonus, retribución
   variable, pagas extra, atrasos, dietas, otros y salario en especie.
 - **Presión fiscal**: IRPF y cotización anuales, con el tipo medio de retención.
+- **Entender tu nómina**: guía con el desglose de tu último recibo, el significado de cada
+  concepto (qué cotiza y qué tributa), los tipos de cotización del año y cómo funciona la
+  retención de IRPF, más cuatro comprobaciones para detectar un error.
 
 ## Cómo se leen los recibos
 
