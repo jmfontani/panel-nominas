@@ -1545,7 +1545,10 @@ async function procesaFicheros(files){
 const zona = document.getElementById("zona");
 const entrada = document.getElementById("fichero");
 document.getElementById("zona").addEventListener("click", e=>{
-  if(e.target.tagName!=="LABEL") entrada.click();
+  // cualquier control dentro de la zona (etiqueta, botón, enlace) manda sobre
+  // el clic de fondo: si no, el botón de la demo abriría el selector de ficheros
+  if(e.target.closest("label,button,input,a")) return;
+  entrada.click();
 });
 entrada.onchange = async ()=>{ await procesaFicheros(entrada.files); entrada.value=""; };
 ["dragenter","dragover"].forEach(ev=>zona.addEventListener(ev, e=>{
