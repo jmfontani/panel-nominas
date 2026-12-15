@@ -20,9 +20,18 @@ Se puede usar directamente en <https://jmfontani.github.io/panel-nominas/> o des
 3. Las gráficas se generan solas. La tabla «Recibos cargados» dice qué se ha leído bien
    y qué conviene revisar.
 
-También acepta volcados de texto del recibo (celdas separadas por `|`) y ficheros PDF
-guardados sin extensión. Los nombres de fichero dan igual: el periodo se saca del
+También acepta volcados de texto del recibo (celdas separadas por `!`, como los exporta
+el sistema de nómina de Red.es) y ficheros PDF guardados sin extensión. Los nombres de fichero dan igual: el periodo se saca del
 contenido.
+
+## Demostración con datos inventados
+
+En [`demo/`](demo/) hay 140 recibos ficticios —diez años, catorce pagos al año, tres
+empresas, un ascenso, un mes de baja, atrasos y salario en especie— para probar el panel
+sin usar nóminas reales. Arrastra la carpeta `demo/nominas/` completa a la zona de carga
+y en unos segundos tienes el panel entero. El caso está descrito en
+[`demo/LEEME.md`](demo/LEEME.md) y el generador (`demo/generar_demo.py`) permite cambiar
+salarios o añadir años.
 
 ## Qué calcula
 

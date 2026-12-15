@@ -1,0 +1,3977 @@
+{
+ "descripcion": "Nóminas ficticias 2016-2025, 14 pagos al año, tres empresas",
+ "trabajador": {
+  "nombre": "ANA PERSONA DE EJEMPLO",
+  "nif": "00000000T",
+  "naf": "000000000000",
+  "iban": "ES00 0000 0000 0000 0000 0000",
+  "categoria": "Grupo 1"
+ },
+ "empresas": [
+  {
+   "nombre": "Consultora Ejemplo, S.L.",
+   "cif": "B-00000001",
+   "ccc": "28000000011",
+   "domicilio": "Calle de Ejemplo 12, 28001 Madrid"
+  },
+  {
+   "nombre": "Servicios Digitales Ejemplo, S.A.",
+   "cif": "B-00000002",
+   "ccc": "28000000022",
+   "domicilio": "Avenida de la Muestra 45, 28020 Madrid"
+  },
+  {
+   "nombre": "Tecnología Aplicada Ejemplo, S.L.",
+   "cif": "B-00000003",
+   "ccc": "28000000033",
+   "domicilio": "Plaza del Modelo 3, 28010 Madrid"
+  }
+ ],
+ "recibos": [
+  {
+   "archivo": "2016-01_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-02_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-03_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-04_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-05_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-06_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-06_paga-extra_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1500.0,
+   "cotizacion": 0.0,
+   "irpf": 225.0,
+   "irpf_pct": 15.0,
+   "deducciones": 225.0,
+   "neto": 1275.0,
+   "base_cotizacion": 0.0,
+   "base_irpf": 1500.0,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-07_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-08_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-09_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-10_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-11_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-12_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1545.0,
+   "cotizacion": 114.46,
+   "irpf": 214.58,
+   "irpf_pct": 15.0,
+   "deducciones": 329.04,
+   "neto": 1215.96,
+   "base_cotizacion": 1802.5,
+   "base_irpf": 1430.54,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2016-12_paga-extra_consultora-ejemplo.pdf",
+   "anio": 2016,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1500.0,
+   "cotizacion": 0.0,
+   "irpf": 225.0,
+   "irpf_pct": 15.0,
+   "deducciones": 225.0,
+   "neto": 1275.0,
+   "base_cotizacion": 0.0,
+   "base_irpf": 1500.0,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 1500.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-01_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-02_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-03_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-04_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-05_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-06_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-06_paga-extra_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1522.5,
+   "cotizacion": 0.0,
+   "irpf": 234.47,
+   "irpf_pct": 15.4,
+   "deducciones": 234.47,
+   "neto": 1288.03,
+   "base_cotizacion": 0.0,
+   "base_irpf": 1522.5,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-07_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-08_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-09_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-10_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-11_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-12_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1567.5,
+   "cotizacion": 116.13,
+   "irpf": 223.51,
+   "irpf_pct": 15.4,
+   "deducciones": 339.64,
+   "neto": 1227.86,
+   "base_cotizacion": 1828.75,
+   "base_irpf": 1451.37,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 45.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2017-12_paga-extra_consultora-ejemplo.pdf",
+   "anio": 2017,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1522.5,
+   "cotizacion": 0.0,
+   "irpf": 234.47,
+   "irpf_pct": 15.4,
+   "deducciones": 234.47,
+   "neto": 1288.03,
+   "base_cotizacion": 0.0,
+   "base_irpf": 1522.5,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 1522.5,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-01_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-02_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-03_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1771.86,
+   "cotizacion": 118.3,
+   "irpf": 266.22,
+   "irpf_pct": 16.1,
+   "deducciones": 384.52,
+   "neto": 1387.34,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1653.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 175.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-04_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-05_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-06_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-06_paga-extra_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1546.86,
+   "cotizacion": 0.0,
+   "irpf": 249.04,
+   "irpf_pct": 16.1,
+   "deducciones": 249.04,
+   "neto": 1297.82,
+   "base_cotizacion": 0.0,
+   "base_irpf": 1546.86,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-07_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-08_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-09_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1771.86,
+   "cotizacion": 118.3,
+   "irpf": 266.22,
+   "irpf_pct": 16.1,
+   "deducciones": 384.52,
+   "neto": 1387.34,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1653.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 175.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-10_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-11_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-12_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2018-12_paga-extra_consultora-ejemplo.pdf",
+   "anio": 2018,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1546.86,
+   "cotizacion": 0.0,
+   "irpf": 249.04,
+   "irpf_pct": 16.1,
+   "deducciones": 249.04,
+   "neto": 1297.82,
+   "base_cotizacion": 0.0,
+   "base_irpf": 1546.86,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-01_consultora-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-02_consultora-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Consultora Ejemplo, S.L.",
+   "puesto": "Analista",
+   "bruto": 1596.86,
+   "cotizacion": 118.3,
+   "irpf": 238.05,
+   "irpf_pct": 16.1,
+   "deducciones": 356.35,
+   "neto": 1240.51,
+   "base_cotizacion": 1863.0,
+   "base_irpf": 1478.56,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 1546.86,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Plus convenio",
+     "importe": 50.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-03_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2585.71,
+   "cotizacion": 169.33,
+   "irpf": 449.45,
+   "irpf_pct": 18.6,
+   "deducciones": 618.78,
+   "neto": 1966.93,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2416.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 300.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-04_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2285.71,
+   "cotizacion": 169.33,
+   "irpf": 393.65,
+   "irpf_pct": 18.6,
+   "deducciones": 562.98,
+   "neto": 1722.73,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2116.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-05_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2285.71,
+   "cotizacion": 169.33,
+   "irpf": 393.65,
+   "irpf_pct": 18.6,
+   "deducciones": 562.98,
+   "neto": 1722.73,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2116.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-06_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2285.71,
+   "cotizacion": 169.33,
+   "irpf": 393.65,
+   "irpf_pct": 18.6,
+   "deducciones": 562.98,
+   "neto": 1722.73,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2116.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-06_paga-extra_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2285.71,
+   "cotizacion": 0.0,
+   "irpf": 425.14,
+   "irpf_pct": 18.6,
+   "deducciones": 425.14,
+   "neto": 1860.57,
+   "base_cotizacion": 0.0,
+   "base_irpf": 2285.71,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-07_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2285.71,
+   "cotizacion": 169.33,
+   "irpf": 393.65,
+   "irpf_pct": 18.6,
+   "deducciones": 562.98,
+   "neto": 1722.73,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2116.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-08_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2285.71,
+   "cotizacion": 169.33,
+   "irpf": 393.65,
+   "irpf_pct": 18.6,
+   "deducciones": 562.98,
+   "neto": 1722.73,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2116.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-09_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2585.71,
+   "cotizacion": 169.33,
+   "irpf": 449.45,
+   "irpf_pct": 18.6,
+   "deducciones": 618.78,
+   "neto": 1966.93,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2416.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 300.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-10_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2465.71,
+   "cotizacion": 169.33,
+   "irpf": 427.13,
+   "irpf_pct": 18.6,
+   "deducciones": 596.46,
+   "neto": 1869.25,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2296.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Dietas",
+     "importe": 180.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-11_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2285.71,
+   "cotizacion": 169.33,
+   "irpf": 393.65,
+   "irpf_pct": 18.6,
+   "deducciones": 562.98,
+   "neto": 1722.73,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2116.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-12_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2285.71,
+   "cotizacion": 169.33,
+   "irpf": 393.65,
+   "irpf_pct": 18.6,
+   "deducciones": 562.98,
+   "neto": 1722.73,
+   "base_cotizacion": 2666.66,
+   "base_irpf": 2116.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2019-12_paga-extra_servicios-digitales-ejemplo.pdf",
+   "anio": 2019,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2285.71,
+   "cotizacion": 0.0,
+   "irpf": 425.14,
+   "irpf_pct": 18.6,
+   "deducciones": 425.14,
+   "neto": 1860.57,
+   "base_cotizacion": 0.0,
+   "base_irpf": 2285.71,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 2285.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-01_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-02_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-03_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2631.43,
+   "cotizacion": 172.72,
+   "irpf": 469.61,
+   "irpf_pct": 19.1,
+   "deducciones": 642.33,
+   "neto": 1989.1,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2458.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 300.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-04_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-05_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-06_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-06_paga-extra_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 0.0,
+   "irpf": 445.3,
+   "irpf_pct": 19.1,
+   "deducciones": 445.3,
+   "neto": 1886.13,
+   "base_cotizacion": 0.0,
+   "base_irpf": 2331.43,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-07_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-08_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-09_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2631.43,
+   "cotizacion": 172.72,
+   "irpf": 469.61,
+   "irpf_pct": 19.1,
+   "deducciones": 642.33,
+   "neto": 1989.1,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2458.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 300.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-10_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-11_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-12_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 172.72,
+   "irpf": 412.31,
+   "irpf_pct": 19.1,
+   "deducciones": 585.03,
+   "neto": 1746.4,
+   "base_cotizacion": 2720.0,
+   "base_irpf": 2158.71,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2020-12_paga-extra_servicios-digitales-ejemplo.pdf",
+   "anio": 2020,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2331.43,
+   "cotizacion": 0.0,
+   "irpf": 445.3,
+   "irpf_pct": 19.1,
+   "deducciones": 445.3,
+   "neto": 1886.13,
+   "base_cotizacion": 0.0,
+   "base_irpf": 2331.43,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 2331.43,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-01_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-02_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-03_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2678.06,
+   "cotizacion": 176.17,
+   "irpf": 492.87,
+   "irpf_pct": 19.7,
+   "deducciones": 669.04,
+   "neto": 2009.02,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2501.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 300.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-04_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-05_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 832.32,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Prestación incapacidad temporal",
+     "importe": 1070.13,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Complemento incapacidad temporal",
+     "importe": 475.61,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-06_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-06_paga-extra_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 0.0,
+   "irpf": 468.48,
+   "irpf_pct": 19.7,
+   "deducciones": 468.48,
+   "neto": 1909.58,
+   "base_cotizacion": 0.0,
+   "base_irpf": 2378.06,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-07_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-08_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-09_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2678.06,
+   "cotizacion": 176.17,
+   "irpf": 492.87,
+   "irpf_pct": 19.7,
+   "deducciones": 669.04,
+   "neto": 2009.02,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2501.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 300.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-10_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-11_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-12_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 176.17,
+   "irpf": 433.77,
+   "irpf_pct": 19.7,
+   "deducciones": 609.94,
+   "neto": 1768.12,
+   "base_cotizacion": 2774.4,
+   "base_irpf": 2201.89,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2021-12_paga-extra_servicios-digitales-ejemplo.pdf",
+   "anio": 2021,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2378.06,
+   "cotizacion": 0.0,
+   "irpf": 468.48,
+   "irpf_pct": 19.7,
+   "deducciones": 468.48,
+   "neto": 1909.58,
+   "base_cotizacion": 0.0,
+   "base_irpf": 2378.06,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 2378.06,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-01_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2425.62,
+   "cotizacion": 179.7,
+   "irpf": 500.84,
+   "irpf_pct": 22.3,
+   "deducciones": 680.54,
+   "neto": 1745.08,
+   "base_cotizacion": 2829.89,
+   "base_irpf": 2245.92,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2425.62,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-02_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2425.62,
+   "cotizacion": 179.7,
+   "irpf": 500.84,
+   "irpf_pct": 22.3,
+   "deducciones": 680.54,
+   "neto": 1745.08,
+   "base_cotizacion": 2829.89,
+   "base_irpf": 2245.92,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2425.62,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-03_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 3025.62,
+   "cotizacion": 179.7,
+   "irpf": 634.64,
+   "irpf_pct": 22.3,
+   "deducciones": 814.34,
+   "neto": 2211.28,
+   "base_cotizacion": 2829.89,
+   "base_irpf": 2845.92,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2425.62,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 600.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-04_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2425.62,
+   "cotizacion": 179.7,
+   "irpf": 500.84,
+   "irpf_pct": 22.3,
+   "deducciones": 680.54,
+   "neto": 1745.08,
+   "base_cotizacion": 2829.89,
+   "base_irpf": 2245.92,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2425.62,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-05_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2425.62,
+   "cotizacion": 179.7,
+   "irpf": 500.84,
+   "irpf_pct": 22.3,
+   "deducciones": 680.54,
+   "neto": 1745.08,
+   "base_cotizacion": 2829.89,
+   "base_irpf": 2245.92,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2425.62,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-06_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2425.62,
+   "cotizacion": 179.7,
+   "irpf": 500.84,
+   "irpf_pct": 22.3,
+   "deducciones": 680.54,
+   "neto": 1745.08,
+   "base_cotizacion": 2829.89,
+   "base_irpf": 2245.92,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2425.62,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-06_paga-extra_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Analista senior",
+   "bruto": 2425.62,
+   "cotizacion": 0.0,
+   "irpf": 540.91,
+   "irpf_pct": 22.3,
+   "deducciones": 540.91,
+   "neto": 1884.71,
+   "base_cotizacion": 0.0,
+   "base_irpf": 2425.62,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 2425.62,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-07_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Responsable de equipo",
+   "bruto": 2735.0,
+   "cotizacion": 202.62,
+   "irpf": 564.72,
+   "irpf_pct": 22.3,
+   "deducciones": 767.34,
+   "neto": 1967.66,
+   "base_cotizacion": 3190.83,
+   "base_irpf": 2532.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2735.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-08_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Responsable de equipo",
+   "bruto": 2735.0,
+   "cotizacion": 202.62,
+   "irpf": 564.72,
+   "irpf_pct": 22.3,
+   "deducciones": 767.34,
+   "neto": 1967.66,
+   "base_cotizacion": 3190.83,
+   "base_irpf": 2532.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2735.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-09_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Responsable de equipo",
+   "bruto": 3335.0,
+   "cotizacion": 202.62,
+   "irpf": 698.52,
+   "irpf_pct": 22.3,
+   "deducciones": 901.14,
+   "neto": 2433.86,
+   "base_cotizacion": 3190.83,
+   "base_irpf": 3132.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2735.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 600.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-10_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Responsable de equipo",
+   "bruto": 2735.0,
+   "cotizacion": 202.62,
+   "irpf": 564.72,
+   "irpf_pct": 22.3,
+   "deducciones": 767.34,
+   "neto": 1967.66,
+   "base_cotizacion": 3190.83,
+   "base_irpf": 2532.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2735.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-11_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Responsable de equipo",
+   "bruto": 2735.0,
+   "cotizacion": 202.62,
+   "irpf": 564.72,
+   "irpf_pct": 22.3,
+   "deducciones": 767.34,
+   "neto": 1967.66,
+   "base_cotizacion": 3190.83,
+   "base_irpf": 2532.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2735.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-12_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Responsable de equipo",
+   "bruto": 2735.0,
+   "cotizacion": 202.62,
+   "irpf": 564.72,
+   "irpf_pct": 22.3,
+   "deducciones": 767.34,
+   "neto": 1967.66,
+   "base_cotizacion": 3190.83,
+   "base_irpf": 2532.38,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 2735.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2022-12_paga-extra_servicios-digitales-ejemplo.pdf",
+   "anio": 2022,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Servicios Digitales Ejemplo, S.A.",
+   "puesto": "Responsable de equipo",
+   "bruto": 2735.0,
+   "cotizacion": 0.0,
+   "irpf": 609.91,
+   "irpf_pct": 22.3,
+   "deducciones": 609.91,
+   "neto": 2125.09,
+   "base_cotizacion": 0.0,
+   "base_irpf": 2735.0,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 2735.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2023-01_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 275.17,
+   "irpf": 866.66,
+   "irpf_pct": 25.2,
+   "deducciones": 1141.83,
+   "neto": 2572.46,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 3439.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-02_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 6214.29,
+   "cotizacion": 275.17,
+   "irpf": 1496.66,
+   "irpf_pct": 25.2,
+   "deducciones": 1771.83,
+   "neto": 4442.46,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 5939.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Objetivos ejercicio anterior",
+     "importe": 2500.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-03_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 4614.29,
+   "cotizacion": 275.17,
+   "irpf": 1093.46,
+   "irpf_pct": 25.2,
+   "deducciones": 1368.63,
+   "neto": 3245.66,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 4339.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 900.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-04_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 275.17,
+   "irpf": 866.66,
+   "irpf_pct": 25.2,
+   "deducciones": 1141.83,
+   "neto": 2572.46,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 3439.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-05_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 275.17,
+   "irpf": 866.66,
+   "irpf_pct": 25.2,
+   "deducciones": 1141.83,
+   "neto": 2572.46,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 3439.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-06_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3894.29,
+   "cotizacion": 275.17,
+   "irpf": 912.02,
+   "irpf_pct": 25.2,
+   "deducciones": 1187.19,
+   "neto": 2707.1,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 3619.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Dietas",
+     "importe": 180.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2023-06_paga-extra_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 0.0,
+   "irpf": 936.0,
+   "irpf_pct": 25.2,
+   "deducciones": 936.0,
+   "neto": 2778.29,
+   "base_cotizacion": 0.0,
+   "base_irpf": 3714.29,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2023-07_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 275.17,
+   "irpf": 866.66,
+   "irpf_pct": 25.2,
+   "deducciones": 1141.83,
+   "neto": 2572.46,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 3439.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-08_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 275.17,
+   "irpf": 866.66,
+   "irpf_pct": 25.2,
+   "deducciones": 1141.83,
+   "neto": 2572.46,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 3439.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-09_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 4614.29,
+   "cotizacion": 275.17,
+   "irpf": 1093.46,
+   "irpf_pct": 25.2,
+   "deducciones": 1368.63,
+   "neto": 3245.66,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 4339.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 900.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-10_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 275.17,
+   "irpf": 866.66,
+   "irpf_pct": 25.2,
+   "deducciones": 1141.83,
+   "neto": 2572.46,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 3439.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-11_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 275.17,
+   "irpf": 866.66,
+   "irpf_pct": 25.2,
+   "deducciones": 1141.83,
+   "neto": 2572.46,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 3439.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2023-12_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 275.17,
+   "irpf": 866.66,
+   "irpf_pct": 25.2,
+   "deducciones": 1141.83,
+   "neto": 2572.46,
+   "base_cotizacion": 4333.34,
+   "base_irpf": 3439.12,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2023-12_paga-extra_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2023,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3714.29,
+   "cotizacion": 0.0,
+   "irpf": 936.0,
+   "irpf_pct": 25.2,
+   "deducciones": 936.0,
+   "neto": 2778.29,
+   "base_cotizacion": 0.0,
+   "base_irpf": 3714.29,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 3714.29,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2024-01_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 283.42,
+   "irpf": 924.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1207.96,
+   "neto": 2617.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 3542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-02_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 6825.71,
+   "cotizacion": 283.42,
+   "irpf": 1707.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1990.96,
+   "neto": 4834.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 6542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Objetivos ejercicio anterior",
+     "importe": 3000.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-03_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 5177.89,
+   "cotizacion": 283.42,
+   "irpf": 1277.46,
+   "irpf_pct": 26.1,
+   "deducciones": 1560.88,
+   "neto": 3617.01,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 4894.47,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 900.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Atrasos convenio 2023",
+     "importe": 452.18,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-04_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 283.42,
+   "irpf": 924.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1207.96,
+   "neto": 2617.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 3542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-05_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 283.42,
+   "irpf": 924.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1207.96,
+   "neto": 2617.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 3542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-06_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 283.42,
+   "irpf": 924.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1207.96,
+   "neto": 2617.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 3542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2024-06_paga-extra_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 0.0,
+   "irpf": 998.51,
+   "irpf_pct": 26.1,
+   "deducciones": 998.51,
+   "neto": 2827.2,
+   "base_cotizacion": 0.0,
+   "base_irpf": 3825.71,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2024-07_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 283.42,
+   "irpf": 924.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1207.96,
+   "neto": 2617.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 3542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-08_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 283.42,
+   "irpf": 924.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1207.96,
+   "neto": 2617.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 3542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-09_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 4725.71,
+   "cotizacion": 283.42,
+   "irpf": 1159.44,
+   "irpf_pct": 26.1,
+   "deducciones": 1442.86,
+   "neto": 3282.85,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 4442.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 900.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-10_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 283.42,
+   "irpf": 924.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1207.96,
+   "neto": 2617.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 3542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-11_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 283.42,
+   "irpf": 924.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1207.96,
+   "neto": 2617.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 3542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2024-12_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 283.42,
+   "irpf": 924.54,
+   "irpf_pct": 26.1,
+   "deducciones": 1207.96,
+   "neto": 2617.75,
+   "base_cotizacion": 4463.33,
+   "base_irpf": 3542.29,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2024-12_paga-extra_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2024,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3825.71,
+   "cotizacion": 0.0,
+   "irpf": 998.51,
+   "irpf_pct": 26.1,
+   "deducciones": 998.51,
+   "neto": 2827.2,
+   "base_cotizacion": 0.0,
+   "base_irpf": 3825.71,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 3825.71,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2025-01_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 1,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 291.89,
+   "irpf": 977.69,
+   "irpf_pct": 26.8,
+   "deducciones": 1269.58,
+   "neto": 2670.42,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 3648.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-02_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 2,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 7440.0,
+   "cotizacion": 291.89,
+   "irpf": 1915.69,
+   "irpf_pct": 26.8,
+   "deducciones": 2207.58,
+   "neto": 5232.42,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 7148.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Objetivos ejercicio anterior",
+     "importe": 3500.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-03_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 3,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 4840.0,
+   "cotizacion": 291.89,
+   "irpf": 1218.89,
+   "irpf_pct": 26.8,
+   "deducciones": 1510.78,
+   "neto": 3329.22,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 4548.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 900.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-04_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 4,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 291.89,
+   "irpf": 977.69,
+   "irpf_pct": 26.8,
+   "deducciones": 1269.58,
+   "neto": 2670.42,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 3648.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-05_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 5,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 291.89,
+   "irpf": 977.69,
+   "irpf_pct": 26.8,
+   "deducciones": 1269.58,
+   "neto": 2670.42,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 3648.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-06_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 6,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 291.89,
+   "irpf": 977.69,
+   "irpf_pct": 26.8,
+   "deducciones": 1269.58,
+   "neto": 2670.42,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 3648.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2025-06_paga-extra_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 6,
+   "extra": true,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 0.0,
+   "irpf": 1055.92,
+   "irpf_pct": 26.8,
+   "deducciones": 1055.92,
+   "neto": 2884.08,
+   "base_cotizacion": 0.0,
+   "base_irpf": 3940.0,
+   "devengos": [
+    {
+     "concepto": "Paga extra de verano",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2025-07_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 7,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 291.89,
+   "irpf": 977.69,
+   "irpf_pct": 26.8,
+   "deducciones": 1269.58,
+   "neto": 2670.42,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 3648.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-08_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 8,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 291.89,
+   "irpf": 977.69,
+   "irpf_pct": 26.8,
+   "deducciones": 1269.58,
+   "neto": 2670.42,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 3648.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-09_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 9,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 4840.0,
+   "cotizacion": 291.89,
+   "irpf": 1218.89,
+   "irpf_pct": 26.8,
+   "deducciones": 1510.78,
+   "neto": 3329.22,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 4548.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Retribución variable",
+     "importe": 900.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-10_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 10,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 291.89,
+   "irpf": 977.69,
+   "irpf_pct": 26.8,
+   "deducciones": 1269.58,
+   "neto": 2670.42,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 3648.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-11_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 11,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 4120.0,
+   "cotizacion": 291.89,
+   "irpf": 1025.93,
+   "irpf_pct": 26.8,
+   "deducciones": 1317.82,
+   "neto": 2802.18,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 3828.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    },
+    {
+     "concepto": "Dietas",
+     "importe": 180.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": [
+    {
+     "concepto": "Seguro médico",
+     "importe": 42.0
+    },
+    {
+     "concepto": "Vale comida",
+     "importe": 120.0
+    }
+   ]
+  },
+  {
+   "archivo": "2025-12_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 12,
+   "extra": false,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 291.89,
+   "irpf": 977.69,
+   "irpf_pct": 26.8,
+   "deducciones": 1269.58,
+   "neto": 2670.42,
+   "base_cotizacion": 4596.67,
+   "base_irpf": 3648.11,
+   "devengos": [
+    {
+     "concepto": "Salario base",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  },
+  {
+   "archivo": "2025-12_paga-extra_tecnología-aplicada-ejemplo.pdf",
+   "anio": 2025,
+   "mes": 12,
+   "extra": true,
+   "empresa": "Tecnología Aplicada Ejemplo, S.L.",
+   "puesto": "Responsable de datos",
+   "bruto": 3940.0,
+   "cotizacion": 0.0,
+   "irpf": 1055.92,
+   "irpf_pct": 26.8,
+   "deducciones": 1055.92,
+   "neto": 2884.08,
+   "base_cotizacion": 0.0,
+   "base_irpf": 3940.0,
+   "devengos": [
+    {
+     "concepto": "Paga extra de Navidad",
+     "importe": 3940.0,
+     "atrasos": 0.0
+    }
+   ],
+   "especie": []
+  }
+ ]
+}

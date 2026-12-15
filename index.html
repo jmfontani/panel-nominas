@@ -308,8 +308,8 @@ code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:11.5px}
       "hora extra", "horas extra", "gratificacion", "plus variable"]],
     ["pagas", ["paga extra", "pagas extra", "extraordinaria", "paga de junio", "paga de diciembre",
       "paga de navidad", "paga de verano"]],
-    ["atrasos", ["atraso", "recuperacion", "incremento del ejercicio", "regularizacion",
-      "diferencia salarial", "retroactivo", "paga atrasada"]],
+    ["atrasos", ["atraso", "recuperacion", "incremento", "regularizacion", "retroactivo",
+      "diferencia salarial", "paga atrasada"]],
     ["dietas", ["dieta", "manutencion", "locomocion", "kilometraje", "desplazamiento"]],
     ["especie", ["especie", "seguro", "vale comida", "ticket", "cheque comida",
       "retribucion en especie", "plan de pensiones"]],
@@ -472,8 +472,13 @@ code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:11.5px}
         if (fase === "dev") {
           const imp = importeCol(importes, cols, "importe");
           const atr = importeCol(importes, cols, "atrasos");
+          // con cabecera de columnas, ATRASOS desglosa una fila que ya va en
+          // IMPORTE (así lo hace el recibo oficial); sin cabecera, el importe
+          // puede venir solo en la columna de atrasos.
           if (imp != null) {
             r.devengos.push({ etiqueta: etiqueta || "—", valor: imp, atrasos: atr });
+          } else if (atr != null && !cols) {
+            r.devengos.push({ etiqueta: etiqueta || "—", valor: atr, atrasos: atr });
           } else if (!cols) {
             parejaPorColumnas(fila, r);
           }
