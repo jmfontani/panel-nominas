@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de nóminas</title>
+<style>
+:root{
+  --bg:#0e1014; --card:#161a21; --card2:#1b2029; --line:#262c36;
+  --tx:#e8eaf0; --mut:#98a2b3; --dim:#6b7684;
+  --neto:#3ddc84; --bruto:#5b9dff; --ded:#ff6b6b; --dpo:#fbbf24;
+  --var:#a78bfa; --pagas:#f472b6; --base:#38bdf8; --ant:#2dd4bf;
+  --atr:#fb923c; --otros:#8d98a8; --esp:#e879f9; --irpf:#f97362; --dieta:#a3e635;
+}
+body.light{
+  --bg:#f7f8fa; --card:#ffffff; --card2:#f2f4f8; --line:#e3e7ee;
+  --tx:#131720; --mut:#5b6675; --dim:#8b95a3;
+  --neto:#0f9d58; --bruto:#1a73e8; --ded:#d93025; --dpo:#b45309;
+  --var:#6d28d9; --pagas:#be185d; --base:#0369a1; --ant:#0f766e;
+  --atr:#c2410c; --otros:#5b6675; --esp:#a21caf; --irpf:#c2410c; --dieta:#4d7c0f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;
+  font-size:14px; line-height:1.45; padding:22px 24px 60px;
+}
+h1{font-size:20px;margin:0 0 2px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:13px;margin:0 0 12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.sub{color:var(--mut);font-size:13px;margin:0}
+.wrap{max-width:1440px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.kpi .v{font-size:21px;font-weight:650;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:11.5px;color:var(--dim);margin-top:1px}
+.grid{display:grid;gap:16px;min-width:0}
+body.sin-datos .solo-con-datos{display:none}
+.grid>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px;min-width:0}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0 4px}
+.leyenda span{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.leyenda span.off{opacity:.35}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+select,button,.btn{
+  font:inherit;font-size:12px;color:var(--tx);background:var(--card2);
+  border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer
+}
+button:hover,select:hover,.btn:hover{border-color:var(--mut)}
+button.primary{background:var(--bruto);border-color:var(--bruto);color:#fff;font-weight:600}
+button.danger{color:var(--ded)}
+svg{display:block;width:100%}
+.tip{
+  position:fixed;pointer-events:none;background:var(--card2);border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  opacity:0;transition:opacity .1s;z-index:99;min-width:190px;max-width:320px
+}
+.tip table{border-collapse:collapse;width:100%;margin-top:4px}
+.tip td{padding:1px 0;font-variant-numeric:tabular-nums}
+.tip td:last-child{text-align:right;padding-left:14px}
+.tip .k{color:var(--mut)}
+table.datos{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.datos th{
+  text-align:right;font-weight:600;color:var(--mut);font-size:11px;letter-spacing:.04em;
+  text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+table.datos th:first-child,table.datos td:first-child{text-align:left}
+table.datos td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.datos tr:hover td{background:var(--card2)}
+.scroll{max-height:420px;overflow:auto;min-width:0}
+.nota{font-size:12.5px;color:var(--mut);line-height:1.6}
+code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:11.5px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:5px;background:var(--card2);
+  color:var(--mut);border:1px solid var(--line)}
+.tag.warn{color:var(--dpo);border-color:var(--dpo)}
+.tag.ok{color:var(--neto);border-color:var(--neto)}
+.vacio{color:var(--dim)}
+.foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
+.foot>div{flex:1 1 300px}
+#zona{
+  border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;
+  transition:border-color .15s,background .15s;margin-bottom:8px
+}
+#zona.drag{border-color:var(--bruto);background:var(--card2)}
+#zona p{margin:6px 0;color:var(--mut);font-size:13px}
+#estado{font-size:12.5px;color:var(--mut);min-height:18px;margin-top:6px}
+.tabla-recibos td:last-child{text-align:right}
+.borrar{background:none;border:none;color:var(--dim);cursor:pointer;font-size:14px;padding:0 4px}
+.borrar:hover{color:var(--ded)}
+@media (max-width:1180px){ table.datos .sec{display:none} }
+@media (max-width:720px){ body{padding:14px} .kpi .v{font-size:18px} table.datos{font-size:11.5px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Panel de nóminas</h1>
+      <p class="sub" id="sub">Sin datos: sube tus recibos para empezar</p>
+    </div>
+    <div class="ctrl">
+      <select id="rango"></select>
+      <select id="titular" style="display:none"></select>
+      <button id="btn-json">Guardar copia</button>
+      <label class="btn" for="fichero-json">Restaurar copia</label>
+      <input type="file" id="fichero-json" accept=".json" style="display:none">
+      <button id="btn-vaciar" class="danger">Vaciar</button>
+      <button id="tema">Tema claro</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="top"><h2>Añadir recibos</h2></div>
+    <div id="zona">
+      <p><strong>Arrastra aquí</strong> los PDF o TXT de tus nóminas, o</p>
+      <p><label class="btn primary" for="fichero">Elegir ficheros</label></p>
+      <input type="file" id="fichero" multiple accept=".pdf,.txt,application/pdf,text/plain" style="display:none">
+      <p class="vacio" style="font-size:12px">Se pueden añadir más en cualquier momento: lo cargado se guarda en este navegador.</p>
+    </div>
+    <div id="estado"></div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid solo-con-datos" style="margin-bottom:16px">
+    <div class="card">
+      <div class="top"><h2 id="t-evol">Evolución mensual</h2></div>
+      <div class="leyenda" id="ley-evol"></div>
+      <svg id="c-evol" style="height:380px"></svg>
+    </div>
+  </div>
+
+  <div class="grid solo-con-datos" style="margin-bottom:16px">
+    <div class="card">
+      <div class="top"><h2>Neto nominal frente a neto real (IPC de España)</h2></div>
+      <div class="leyenda" id="ley-ipc"></div>
+      <svg id="c-ipc" style="height:330px"></svg>
+      <div class="nota" id="nota-ipc" style="padding:2px 0 8px"></div>
+    </div>
+  </div>
+
+  <div class="grid solo-con-datos" style="grid-template-columns:repeat(auto-fit,minmax(430px,1fr));margin-bottom:16px">
+    <div class="card">
+      <div class="top"><h2>Composición mensual del devengo</h2></div>
+      <div class="leyenda" id="ley-comp"></div>
+      <svg id="c-comp" style="height:320px"></svg>
+    </div>
+    <div class="card">
+      <div class="top"><h2>Extras y retribución variable por año</h2></div>
+      <div class="leyenda" id="ley-extras"></div>
+      <svg id="c-extras" style="height:320px"></svg>
+    </div>
+  </div>
+
+  <div class="grid solo-con-datos" style="grid-template-columns:repeat(auto-fit,minmax(430px,1fr));margin-bottom:16px">
+    <div class="card">
+      <div class="top"><h2>Neto y bruto por año</h2></div>
+      <div class="leyenda" id="ley-anual"></div>
+      <svg id="c-anual" style="height:320px"></svg>
+    </div>
+    <div class="card">
+      <div class="top"><h2>Presión fiscal y cotización</h2></div>
+      <div class="leyenda" id="ley-fiscal"></div>
+      <svg id="c-fiscal" style="height:320px"></svg>
+    </div>
+  </div>
+
+  <div class="grid solo-con-datos" style="margin-bottom:16px">
+    <div class="card">
+      <div class="top"><h2>Poder adquisitivo: neto anual en euros constantes</h2></div>
+      <div class="nota" id="nota-real" style="margin:-4px 0 8px"></div>
+      <svg id="c-real" style="height:300px"></svg>
+      <div class="scroll" style="max-height:none;margin-top:6px">
+        <table class="datos" id="tabla-real"></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card solo-con-datos" style="margin-bottom:16px">
+    <div class="top">
+      <h2>Recibos cargados</h2>
+      <div class="ctrl"><span id="cuenta-recibos" class="vacio"></span></div>
+    </div>
+    <div class="scroll" style="max-height:300px"><table class="datos tabla-recibos" id="tabla-recibos"></table></div>
+  </div>
+
+  <div class="card solo-con-datos">
+    <div class="top">
+      <h2>Detalle mensual</h2>
+      <div class="ctrl"><select id="fanno"></select></div>
+    </div>
+    <div class="scroll"><table class="datos" id="tabla"></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Cómo funciona y qué limitaciones tiene</h2>
+    <div class="foot">
+      <div class="nota" id="n-metodo"></div>
+      <div class="nota" id="n-calidad"></div>
+    </div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>__PDFJS__</script>
+<script>__PARSER__</script>
+<script>
+const WORKER_B64 = "__WORKER_B64__";
+const IPC = __IPC__;
+</script>
+<script>
+/* ============================ utilidades ============================ */
+const MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const eur = v => (v==null||isNaN(v)) ? "—" : v.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const eur0 = v => (v==null||isNaN(v)) ? "—" : v.toLocaleString("es-ES",{maximumFractionDigits:0})+" €";
+const kEur = v => Math.abs(v)>=1000 ? (v/1000).toLocaleString("es-ES",{maximumFractionDigits:1})+"k" : v.toLocaleString("es-ES",{maximumFractionDigits:0});
+const pct = v => (v==null||isNaN(v)) ? "—" : v.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:2})+" %";
+const num2 = v => (v==null||isNaN(v)) ? "—" : v.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});
+const SVGN = "http://www.w3.org/2000/svg";
+
+/* ============================ almacenamiento ============================ */
+const DB_NAME = "panel-nominas", DB_STORE = "recibos";
+let db = null;
+function abreDB(){
+  return new Promise((res,rej)=>{
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore(DB_STORE, {keyPath:"id"}); };
+    req.onsuccess = () => { db = req.result; res(db); };
+    req.onerror = () => rej(req.error);
+  });
+}
+function guardaRecibos(lista){
+  return new Promise((res,rej)=>{
+    const tx = db.transaction(DB_STORE,"readwrite");
+    const st = tx.objectStore(DB_STORE);
+    lista.forEach(r=>st.put(r));
+    tx.oncomplete = ()=>res(lista.length);
+    tx.onerror = ()=>rej(tx.error);
+  });
+}
+function leeRecibos(){
+  return new Promise((res,rej)=>{
+    const tx = db.transaction(DB_STORE,"readonly");
+    const req = tx.objectStore(DB_STORE).getAll();
+    req.onsuccess = ()=>res(req.result||[]);
+    req.onerror = ()=>rej(req.error);
+  });
+}
+function borraRecibo(id){
+  return new Promise((res,rej)=>{
+    const tx = db.transaction(DB_STORE,"readwrite");
+    tx.objectStore(DB_STORE).delete(id);
+    tx.oncomplete = ()=>res();
+    tx.onerror = ()=>rej(tx.error);
+  });
+}
+function borraTodo(){
+  return new Promise((res,rej)=>{
+    const tx = db.transaction(DB_STORE,"readwrite");
+    tx.objectStore(DB_STORE).clear();
+    tx.oncomplete = ()=>res();
+    tx.onerror = ()=>rej(tx.error);
+  });
+}
+
+/* ============================ agregación ============================ */
+let RECIBOS = [];
+let MESES = [], ANIOS = [];
+let titularSel = "todos";
+
+function agrega(){
+  const porMes = new Map();
+  RECIBOS.forEach(r=>{
+    if(!r.anio || !r.mes) return;
+    const k = r.anio*12 + (r.mes-1);
+    let m = porMes.get(k);
+    if(!m){
+      m = {y:r.anio, m:r.mes, bruto:0, ded:0, neto:0, ss:0, irpf:0, irpfPct:null, baseSS:null,
+           n:0, archivos:[], avisos:[], detalle:[],
+           cats:{salario_base:0, antiguedad:0, objetivos:0, variable:0, pagas:0, atrasos:0, dietas:0, especie:0, otros:0}};
+      porMes.set(k,m);
+    }
+    m.bruto += r.bruto||0; m.ded += r.deducciones||0; m.neto += r.neto||0;
+    m.ss += r.ss||0; m.irpf += r.irpf||0;
+    if(r.irpfPct!=null) m.irpfPct = r.irpfPct;
+    if(m.baseSS==null && r.baseSS!=null) m.baseSS = r.baseSS;
+    m.n += 1;
+    m.archivos.push(r.archivo);
+    (r.avisos||[]).forEach(a=>{ if(!m.avisos.includes(a)) m.avisos.push(a); });
+    for(const kk in m.cats) m.cats[kk] += (r.conceptos&&r.conceptos[kk])||0;
+  });
+  MESES = [...porMes.values()].sort((a,b)=> a.y*12+a.m - (b.y*12+b.m));
+  MESES.forEach(m=>{
+    ["bruto","ded","neto","ss","irpf"].forEach(k=>m[k]=Math.round(m[k]*100)/100);
+    for(const k in m.cats) m.cats[k]=Math.round(m.cats[k]*100)/100;
+    const ipc = IPC[`${m.y}-${String(m.m).padStart(2,"0")}`];
+    m.ipc = ipc || null;
+  });
+
+  const porAnio = new Map();
+  MESES.forEach(m=>{
+    let a = porAnio.get(m.y);
+    if(!a){ a = {year:m.y, n:0, meses:[], bruto:0, ded:0, neto:0, ss:0, irpf:0, irpfPct:0, baseSS:0,
+                 objetivos:0, variable:0, pagas:0, atrasos:0, dietas:0, especie:0, salario_base:0,
+                 antiguedad:0, otros:0, avisos:0}; porAnio.set(m.y,a); }
+    a.n++; a.meses.push(m.m);
+    a.bruto+=m.bruto; a.ded+=m.ded; a.neto+=m.neto; a.ss+=m.ss; a.irpf+=m.irpf;
+    a.baseSS += m.baseSS||0;
+    for(const k of ["objetivos","variable","pagas","atrasos","dietas","especie","salario_base","antiguedad","otros"]) a[k]+=m.cats[k]||0;
+    a.avisos += m.avisos.length;
+  });
+  ANIOS = [...porAnio.values()].sort((a,b)=>a.year-b.year).map(a=>{
+    ["bruto","ded","neto","ss","irpf","baseSS","objetivos","variable","pagas","atrasos","dietas","especie","salario_base","antiguedad","otros"]
+      .forEach(k=>a[k]=Math.round(a[k]*100)/100);
+    a.completo = a.n===12;
+    a.irpfPctMedio = a.bruto ? (a.irpf/a.bruto*100) : 0;
+    a.netoMesMedio = a.n ? a.neto/a.n : 0;
+    const ipcs = a.meses.map(m=>IPC[`${a.year}-${String(m).padStart(2,"0")}`]).filter(Boolean);
+    a.ipcMedio = ipcs.length ? ipcs.reduce((x,y)=>x+y,0)/ipcs.length : null;
+    return a;
+  });
+
+  const ref = mesRefIPC();
+  MESES.forEach(m=>{ m.netoReal = (m.ipc && ref.ipc) ? m.neto*ref.ipc/m.ipc : null; });
+  ANIOS.forEach(a=>{
+    const vals = a.meses.map(mm=>{
+      const m = MESES.find(x=>x.y===a.year && x.m===mm);
+      return (m && m.netoReal!=null) ? m.netoReal : null;
+    }).filter(v=>v!=null);
+    a.netoReal = vals.length ? Math.round(vals.reduce((x,y)=>x+y,0)*100)/100 : null;
+  });
+  variacionesReales();
+}
+
+function mesRefIPC(){
+  const claves = Object.keys(IPC).sort();
+  if(!claves.length) return {clave:null, ipc:null};
+  const ultimoDato = MESES.length ? `${MESES[MESES.length-1].y}-${String(MESES[MESES.length-1].m).padStart(2,"0")}` : null;
+  let clave = ultimoDato && IPC[ultimoDato] ? ultimoDato : claves[claves.length-1];
+  return {clave:clave, ipc:IPC[clave]};
+}
+
+function variacionesReales(){
+  ANIOS.forEach((a,i)=>{
+    a.varReal = null; a.varNom = null; a.varEtq = null; a.infl = null;
+    if(i===0) return;
+    const prev = ANIOS[i-1];
+    if(a.ipcMedio && prev.ipcMedio) a.infl = (a.ipcMedio/prev.ipcMedio-1)*100;
+    if(a.completo && prev.completo && a.netoReal && prev.netoReal){
+      a.varReal = (a.netoReal/prev.netoReal-1)*100;
+      a.varNom = (a.neto/prev.neto-1)*100;
+      a.varEtq = "vs "+prev.year;
+    } else if(!a.completo && prev.completo && a.meses.length>=6){
+      const comunes = a.meses.filter(m=>prev.meses.includes(m));
+      const suma = (anio, meses) => MESES.filter(x=>x.y===anio && meses.includes(x.m))
+        .reduce((s,x)=>s+(x.netoReal||0),0);
+      const sumaNom = (anio, meses) => MESES.filter(x=>x.y===anio && meses.includes(x.m))
+        .reduce((s,x)=>s+(x.neto||0),0);
+      const rp = suma(prev.year, comunes), rn = suma(a.year, comunes);
+      const np = sumaNom(prev.year, comunes), nn = sumaNom(a.year, comunes);
+      if(rp && np){
+        a.varReal = (rn/rp-1)*100; a.varNom = (nn/np-1)*100;
+        a.varEtq = comunes.length===a.meses.length && a.meses.length===a.meses[0]+comunes.length-1
+          ? `vs ene-${MES[a.meses[a.meses.length-1]-1].slice(0,3)} ${prev.year}`
+          : `vs los mismos meses de ${prev.year}`;
+      }
+    }
+  });
+}
+
+/* ============================ gráficos ============================ */
+function el(n, at){
+  const e = document.createElementNS(SVGN, n);
+  for (const k in at){
+    if (at[k]==null) continue;
+    if (k==="fill" || k==="stroke") e.style[k] = at[k];
+    else e.setAttribute(k, at[k]);
+  }
+  return e;
+}
+function txt(x,y,s,o={}){
+  const t = el("text",{x,y,fill:o.fill||"var(--mut)","font-size":o.size||11,
+    "text-anchor":o.anchor||"start","font-weight":o.weight||400,"font-family":"inherit"});
+  t.textContent = s; return t;
+}
+function niceTicks(min,max,n=5){
+  if(min===max){ min-=1; max+=1; }
+  const span=max-min, paso0=span/n, mag=Math.pow(10,Math.floor(Math.log10(paso0)));
+  const norm=paso0/mag, paso=(norm<1.5?1:norm<3?2:norm<7?5:10)*mag;
+  const lo=Math.floor(min/paso)*paso, hi=Math.ceil(max/paso)*paso;
+  const t=[]; for(let v=lo;v<=hi+1e-9;v+=paso) t.push(+v.toFixed(6));
+  return {ticks:t, lo, hi};
+}
+function mm12(arr){
+  return arr.map((v,k)=>{
+    if(k<11) return null;
+    const w = arr.slice(k-11,k+1);
+    if(w.some(x=>x==null)) return null;
+    return w.reduce((a,b)=>a+b,0)/12;
+  });
+}
+const tip = document.getElementById("tip");
+function showTip(x,y,html){
+  tip.innerHTML=html; tip.style.opacity=1;
+  const r=tip.getBoundingClientRect();
+  tip.style.left=Math.min(x+14, innerWidth-r.width-10)+"px";
+  tip.style.top=Math.max(10, Math.min(y-r.height/2, innerHeight-r.height-10))+"px";
+}
+function hideTip(){ tip.style.opacity=0; }
+
+let EJE = [], PORCLAVE = new Map(), XS = [];
+function preparaEje(){
+  PORCLAVE = new Map(MESES.map(m=>[m.y*12+(m.m-1), m]));
+  if(!MESES.length){ EJE=[]; return; }
+  const ini = Math.min(...PORCLAVE.keys()), fin = Math.max(...PORCLAVE.keys());
+  EJE = []; for(let i=ini;i<=fin;i++) EJE.push(i);
+}
+const getM = (i,campo) => { const m = PORCLAVE.get(i); return m ? (m[campo] ?? null) : null; };
+
+function rangoXs(){
+  if(!EJE.length) return [];
+  if(rango==="todo") return EJE.slice();
+  const n = +rango; return EJE.slice(Math.max(0, EJE.length-n));
+}
+
+const VIS = {neto:true, bruto:true, ded:true, neto_mm:true, neto_real:true, neto_real_mm:true,
+  salario_base:true, antiguedad:true, objetivos:true, variable:true, pagas:true, atrasos:true,
+  dietas:true, otros:true, especie:false, irpf:true, ss:true, irpf_pct:true, a_bruto:true, a_neto:true};
+
+function leyenda(cont, items, cambio){
+  cont.innerHTML = "";
+  items.forEach(it=>{
+    const s = document.createElement("span");
+    s.className = VIS[it.k]===false ? "off" : "";
+    s.innerHTML = `<i class="sw" style="background:${it.c}"></i>${it.t}`;
+    s.onclick = ()=>{ VIS[it.k] = VIS[it.k]===false; s.className = VIS[it.k]?"":"off"; cambio(); };
+    cont.appendChild(s);
+  });
+}
+
+function lineas(svg, cfg){
+  const W = svg.clientWidth||900, H = +(svg.getAttribute("style")||"height:300").replace(/[^\d.]/g,"")||300;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML="";
+  const M={l:56,r:14,t:12,b:26}, w=W-M.l-M.r, h=H-M.t-M.b;
+  const datos = cfg.series.filter(s=>s.on!==false);
+  let vals=[]; datos.forEach(s=>s.data.forEach(v=>{ if(v!=null) vals.push(v); }));
+  if(!vals.length){ svg.appendChild(txt(M.l,H/2,"Sin datos",{size:12})); return; }
+  const mn = Math.min(...vals);
+  const {ticks,lo,hi} = niceTicks(mn > -250 ? 0 : mn, Math.max(...vals), 5);
+  const X = k => M.l + (cfg.xs.length<2?0:(k/(cfg.xs.length-1))*w);
+  const Y = v => M.t + h - ((v-lo)/(hi-lo||1))*h;
+  ticks.forEach(t=>{
+    svg.appendChild(el("line",{x1:M.l,x2:M.l+w,y1:Y(t),y2:Y(t),stroke:"var(--line)"}));
+    svg.appendChild(txt(M.l-8,Y(t)+3.5,kEur(t)+" ",{anchor:"end",fill:"var(--dim)"}));
+  });
+  let ini=null;
+  const marca=(a,b)=>svg.appendChild(el("rect",{x:X(a),y:M.t,width:Math.max(2,X(b)-X(a)),height:h,fill:"var(--mut)",opacity:.06}));
+  cfg.xs.forEach((i,k)=>{
+    const vacio = !PORCLAVE.has(i);
+    if(vacio && ini===null) ini=k;
+    if(!vacio && ini!==null){ marca(ini,Math.max(k,ini+1)); ini=null; }
+  });
+  if(ini!==null) marca(ini,cfg.xs.length);
+  cfg.xs.forEach((i,k)=>{
+    if(i%12===0){
+      svg.appendChild(el("line",{x1:X(k),x2:X(k),y1:M.t,y2:M.t+h,stroke:"var(--line)","stroke-dasharray":"2 4"}));
+      svg.appendChild(txt(X(k)+3,H-8,String(Math.floor(i/12)),{fill:"var(--dim)"}));
+    }
+  });
+  datos.forEach(s=>{
+    let d="", abierto=false;
+    s.data.forEach((v,k)=>{
+      if(v==null){ abierto=false; return; }
+      d += (abierto?"L":"M")+X(k).toFixed(1)+" "+Y(v).toFixed(1)+" "; abierto=true;
+    });
+    const p = el("path",{d,fill:"none",stroke:(s.c||s.color),"stroke-width":s.w||1.8,
+      "stroke-linejoin":"round","stroke-linecap":"round",opacity:s.opacity??1});
+    if(s.dash) p.setAttribute("stroke-dasharray",s.dash);
+    svg.appendChild(p);
+    s.data.forEach((v,k)=>{
+      if(v==null) return;
+      svg.appendChild(el("circle",{cx:X(k),cy:Y(v),r:s.w>2.2?2.2:1.7,fill:(s.c||s.color),opacity:.75}));
+    });
+  });
+  const capa = el("rect",{x:M.l,y:M.t,width:w,height:h,fill:"transparent"});
+  svg.appendChild(capa);
+  const guia = el("line",{y1:M.t,y2:M.t+h,stroke:"var(--mut)","stroke-width":1,opacity:0});
+  svg.appendChild(guia);
+  const puntos = datos.map(s=>{ const c=el("circle",{r:3.2,fill:(s.c||s.color),opacity:0}); svg.appendChild(c); return c; });
+  capa.addEventListener("mousemove", ev=>{
+    const box=svg.getBoundingClientRect(), px=(ev.clientX-box.left)*(W/box.width);
+    let k=Math.round(((px-M.l)/w)*(cfg.xs.length-1)); k=Math.max(0,Math.min(cfg.xs.length-1,k));
+    guia.setAttribute("x1",X(k)); guia.setAttribute("x2",X(k)); guia.setAttribute("opacity",.5);
+    datos.forEach((s,j)=>{
+      const v=s.data[k], c=puntos[j];
+      if(v==null) c.setAttribute("opacity",0);
+      else { c.setAttribute("cx",X(k)); c.setAttribute("cy",Y(v)); c.setAttribute("opacity",1); }
+    });
+    showTip(ev.clientX,ev.clientY,cfg.tipHTML(k));
+  });
+  capa.addEventListener("mouseleave", ()=>{ hideTip(); guia.setAttribute("opacity",0);
+    puntos.forEach(p=>p.setAttribute("opacity",0)); });
+}
+
+function apiladas(svg, cfg){
+  const W = svg.clientWidth||900, H = +(svg.getAttribute("style")||"height:300").replace(/[^\d.]/g,"")||300;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML="";
+  const M={l:56,r:14,t:12,b:26}, w=W-M.l-M.r, h=H-M.t-M.b;
+  const series = cfg.series.filter(s=>s.on!==false);
+  const tot = cfg.xs.map((_,k)=>series.reduce((a,s)=>a+(s.data[k]||0),0));
+  const {ticks,lo,hi} = niceTicks(0, Math.max(...tot,1), 5);
+  const X = k => M.l + (cfg.xs.length<2?0:(k/(cfg.xs.length-1))*w);
+  const Y = v => M.t + h - ((v-lo)/(hi-lo||1))*h;
+  ticks.forEach(t=>{
+    svg.appendChild(el("line",{x1:M.l,x2:M.l+w,y1:Y(t),y2:Y(t),stroke:"var(--line)"}));
+    svg.appendChild(txt(M.l-8,Y(t)+3.5,kEur(t)+" ",{anchor:"end",fill:"var(--dim)"}));
+  });
+  const acum = new Array(cfg.xs.length).fill(0);
+  series.forEach(s=>{
+    const sup = acum.map((a,k)=>a+(s.data[k]||0));
+    let d="";
+    sup.forEach((v,k)=>{ d += (k?"L":"M")+X(k).toFixed(1)+" "+Y(v).toFixed(1)+" "; });
+    for(let k=cfg.xs.length-1;k>=0;k--) d += "L"+X(k).toFixed(1)+" "+Y(acum[k]).toFixed(1)+" ";
+    svg.appendChild(el("path",{d:d+"Z",fill:(s.c||s.color),opacity:.72,stroke:(s.c||s.color),"stroke-width":.8}));
+    sup.forEach((v,k)=>acum[k]=v);
+  });
+  cfg.xs.forEach((i,k)=>{
+    if(i%12===0){
+      svg.appendChild(el("line",{x1:X(k),x2:X(k),y1:M.t,y2:M.t+h,stroke:"var(--line)","stroke-dasharray":"2 4"}));
+      svg.appendChild(txt(X(k)+3,H-8,String(Math.floor(i/12)),{fill:"var(--dim)"}));
+    }
+  });
+  let ini=null;
+  const marca=(a,b)=>svg.appendChild(el("rect",{x:X(a),y:M.t,width:Math.max(2,X(b)-X(a)),height:h,fill:"var(--mut)",opacity:.07}));
+  cfg.xs.forEach((i,k)=>{
+    const vacio=!PORCLAVE.has(i);
+    if(vacio&&ini===null) ini=k;
+    if(!vacio&&ini!==null){ marca(ini,Math.max(k,ini+1)); ini=null; }
+  });
+  if(ini!==null) marca(ini,cfg.xs.length);
+  const capa = el("rect",{x:M.l,y:M.t,width:w,height:h,fill:"transparent"});
+  svg.appendChild(capa);
+  const guia = el("line",{y1:M.t,y2:M.t+h,stroke:"var(--mut)",opacity:0});
+  svg.appendChild(guia);
+  capa.addEventListener("mousemove", ev=>{
+    const box=svg.getBoundingClientRect(), px=(ev.clientX-box.left)*(W/box.width);
+    let k=Math.round(((px-M.l)/w)*(cfg.xs.length-1)); k=Math.max(0,Math.min(cfg.xs.length-1,k));
+    guia.setAttribute("x1",X(k)); guia.setAttribute("x2",X(k)); guia.setAttribute("opacity",.5);
+    showTip(ev.clientX,ev.clientY,cfg.tipHTML(k));
+  });
+  capa.addEventListener("mouseleave", ()=>{ hideTip(); guia.setAttribute("opacity",0); });
+}
+
+function barras(svg, cfg){
+  const W = svg.clientWidth||900, H = +(svg.getAttribute("style")||"height:300").replace(/[^\d.]/g,"")||300;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML="";
+  const M={l:56,r:14,t:12,b:30}, w=W-M.l-M.r, h=H-M.t-M.b;
+  const series = cfg.series.filter(s=>s.on!==false);
+  let max=0; series.forEach(s=>s.data.forEach(v=>{ if(v!=null) max=Math.max(max,v); }));
+  const {ticks,lo,hi} = niceTicks(0, max||1, 5);
+  const n = cfg.xs.length, gw = w/n, bw = Math.max(2,(gw*0.72)/Math.max(1,series.length));
+  const Y = v => M.t + h - ((v-lo)/(hi-lo||1))*h;
+  ticks.forEach(t=>{
+    svg.appendChild(el("line",{x1:M.l,x2:M.l+w,y1:Y(t),y2:Y(t),stroke:"var(--line)"}));
+    svg.appendChild(txt(M.l-8,Y(t)+3.5,kEur(t)+" ",{anchor:"end",fill:"var(--dim)"}));
+  });
+  const grupos=[];
+  cfg.xs.forEach((x,k)=>{
+    const x0 = M.l + gw*k + gw*0.14;
+    series.forEach((s,j)=>{
+      const v = s.data[k];
+      if(v==null) return;
+      svg.appendChild(el("rect",{x:x0+j*bw,y:Y(Math.max(0,v)),width:Math.max(1,bw-1.5),
+        height:Math.abs(Y(v)-Y(0)),fill:(s.c||s.color),rx:2,opacity:.9}));
+    });
+    grupos.push({k, x0:M.l+gw*k, x1:M.l+gw*(k+1)});
+    svg.appendChild(txt(M.l+gw*k+gw/2,H-9,String(cfg.etiqueta(x)),{anchor:"middle",fill:"var(--dim)"}));
+  });
+  const capa = el("rect",{x:M.l,y:M.t,width:w,height:h,fill:"transparent"});
+  svg.appendChild(capa);
+  const guia = el("rect",{y:M.t,height:h,width:gw,fill:"var(--mut)",opacity:0});
+  svg.appendChild(guia);
+  capa.addEventListener("mousemove", ev=>{
+    const box=svg.getBoundingClientRect(), px=(ev.clientX-box.left)*(W/box.width);
+    const g = grupos.find(g=>px>=g.x0 && px<g.x1);
+    if(!g){ hideTip(); guia.setAttribute("opacity",0); return; }
+    guia.setAttribute("x",g.x0); guia.setAttribute("opacity",.06);
+    showTip(ev.clientX,ev.clientY,cfg.tipHTML(g.k));
+  });
+  capa.addEventListener("mouseleave", ()=>{ hideTip(); guia.setAttribute("opacity",0); });
+}
+
+function barrasReal(svg, cfg){
+  const W = svg.clientWidth||900, H = +(svg.getAttribute("style")||"height:300").replace(/[^\d.]/g,"")||300;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML="";
+  const M={l:60,r:14,t:34,b:30}, w=W-M.l-M.r, h=H-M.t-M.b;
+  const vals = cfg.datos.map(d=>d.valor||0);
+  const {ticks,lo,hi} = niceTicks(0, Math.max(...vals,1)*1.06, 5);
+  const gw = w/cfg.datos.length, bw = Math.max(3, gw*0.52);
+  const Y = v => M.t + h - ((v-lo)/(hi-lo||1))*h;
+  ticks.forEach(t=>{
+    svg.appendChild(el("line",{x1:M.l,x2:M.l+w,y1:Y(t),y2:Y(t),stroke:"var(--line)"}));
+    svg.appendChild(txt(M.l-8,Y(t)+3.5,kEur(t)+" ",{anchor:"end",fill:"var(--dim)"}));
+  });
+  const cajas=[];
+  cfg.datos.forEach((d,k)=>{
+    const cx = M.l + gw*k + gw/2, v = d.valor;
+    if(v) svg.appendChild(el("rect",{x:cx-bw/2,y:Y(v),width:bw,height:Math.max(1,Y(0)-Y(v)),
+      fill:d.completo?"var(--neto)":"var(--otros)",opacity:d.completo?.85:.45,rx:2}));
+    svg.appendChild(txt(cx,H-10,String(d.year)+(d.completo?"":"*"),{anchor:"middle",fill:"var(--dim)"}));
+    const yy = Math.max(12, Y(v)-6) - (k%2?13:0);
+    if(d.varReal!=null){
+      const col = d.varReal>=0 ? "var(--neto)" : "var(--ded)";
+      svg.appendChild(txt(cx, yy, (d.varReal>=0?"+":"")+d.varReal.toFixed(1)+"%",{anchor:"middle",fill:col,size:10.5,weight:600}));
+    } else {
+      svg.appendChild(txt(cx, yy, "—", {anchor:"middle",fill:"var(--dim)",size:10.5}));
+    }
+    cajas.push({k, x0:M.l+gw*k, x1:M.l+gw*(k+1)});
+  });
+  const capa = el("rect",{x:M.l,y:M.t,width:w,height:h,fill:"transparent"});
+  svg.appendChild(capa);
+  const guia = el("rect",{y:M.t,height:h,width:gw,fill:"var(--mut)",opacity:0});
+  svg.appendChild(guia);
+  capa.addEventListener("mousemove", ev=>{
+    const box=svg.getBoundingClientRect(), px=(ev.clientX-box.left)*(W/box.width);
+    const g = cajas.find(g=>px>=g.x0 && px<g.x1);
+    if(!g){ hideTip(); guia.setAttribute("opacity",0); return; }
+    guia.setAttribute("x",g.x0); guia.setAttribute("opacity",.06);
+    showTip(ev.clientX,ev.clientY,cfg.tipHTML(g.k));
+  });
+  capa.addEventListener("mouseleave", ()=>{ hideTip(); guia.setAttribute("opacity",0); });
+}
+
+/* ============================ interfaz ============================ */
+let rango = "todo";
+const selRango = document.getElementById("rango");
+[["todo","Todo el histórico"],["12","Últimos 12 meses"],["24","Últimos 24 meses"],
+ ["36","Últimos 36 meses"],["60","Últimos 60 meses"]].forEach(([v,t])=>{
+  const o=document.createElement("option"); o.value=v; o.textContent=t; selRango.appendChild(o);
+});
+selRango.onchange = ()=>{ rango = selRango.value; render(); };
+
+function etqAnio(a){
+  const ref = mesRefIPC();
+  return `${a.year}${a.completo?"":"*"}`;
+}
+
+function render(){
+  hideTip();
+  preparaEje();
+  XS = rangoXs();
+  const sub = document.getElementById("sub");
+  const ref = mesRefIPC();
+
+  document.body.classList.toggle("sin-datos", MESES.length===0);
+  if(!MESES.length){
+    sub.textContent = "Sin datos: sube tus recibos para empezar";
+    selRango.options[0].textContent = "Todo el histórico";
+    document.getElementById("kpis").innerHTML = "";
+    ["c-evol","c-ipc","c-comp","c-extras","c-anual","c-fiscal","c-real"].forEach(id=>{
+      const s=document.getElementById(id); if(s) s.innerHTML="";
+    });
+    document.getElementById("tabla").innerHTML="";
+    document.getElementById("tabla-real").innerHTML="";
+    document.getElementById("tabla-recibos").innerHTML="";
+    document.getElementById("nota-ipc").textContent="";
+    notas();
+    return;
+  }
+
+  const prim = PORCLAVE.get(XS[0]), last = PORCLAVE.get(XS[XS.length-1]);
+  const f0 = MESES[0], f1 = MESES[MESES.length-1];
+  sub.textContent = `${MESES.length} meses · ${MES[prim.m-1]} de ${prim.y} a ${MES[last.m-1]} de ${last.y}`;
+  document.getElementById("t-evol").textContent = `Evolución mensual (${f0.y}-${f1.y})`;
+  selRango.options[0].textContent = `Todo (${f0.y}-${f1.y})`;
+
+  const ult = MESES[MESES.length-1];
+  const anioUlt = ANIOS[ANIOS.length-1], anioPrev = ANIOS[ANIOS.length-2];
+  const completos = ANIOS.filter(a=>a.completo);
+  const primero = completos[0], ultimo = completos[completos.length-1];
+  const varReal = (primero && ultimo && primero!==ultimo) ? (ultimo.netoReal/primero.netoReal-1)*100 : null;
+  const varNom = (primero && ultimo && primero!==ultimo) ? (ultimo.neto/primero.neto-1)*100 : null;
+  const ultConVar = [...ANIOS].reverse().find(a=>a.varReal!=null);
+
+  const kpis = [
+    ["Última nómina (neta)", eur(ult.neto), `${MES[ult.m-1]} de ${ult.y} · bruto ${eur0(ult.bruto)}`],
+    [`Neto medio ${anioUlt.year}`, eur0(anioUlt.neto/anioUlt.n), `bruto medio ${eur0(anioUlt.bruto/anioUlt.n)} · ${anioUlt.n} meses`],
+    [`Neto acumulado ${anioUlt.year}`, eur0(anioUlt.neto),
+      anioUlt.varNom==null ? `${anioUlt.n} mes${anioUlt.n===1?"":"es"} cargado${anioUlt.n===1?"":"s"}`
+        : `${anioUlt.varNom>=0?"+":""}${anioUlt.varNom.toFixed(1)} % ${anioUlt.varEtq||""}`],
+    [`IRPF medio ${anioUlt.year}`, pct(anioUlt.irpfPctMedio), `retenido ${eur0(anioUlt.irpf)}`],
+  ];
+  if(primero && ultimo && primero!==ultimo){
+    kpis.push([`Neto real desde ${primero.year}`,
+      varReal==null?"—":`${varReal>=0?"+":""}${varReal.toFixed(1)} %`,
+      varReal==null?"—":`nominal ${varNom>=0?"+":""}${varNom.toFixed(1)} %`]);
+  }
+  if(ultConVar){
+    kpis.push([`Poder adquisitivo ${ultConVar.year}`,
+      `${ultConVar.varReal>=0?"+":""}${ultConVar.varReal.toFixed(1)} %`,
+      `nominal ${ultConVar.varNom>=0?"+":""}${ultConVar.varNom.toFixed(1)} % · ${ultConVar.varEtq}`]);
+  }
+  const kw = document.getElementById("kpis"); kw.innerHTML="";
+  kpis.forEach(([l,v,d])=>{
+    kw.insertAdjacentHTML("beforeend",
+      `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`);
+  });
+
+  const sNeto = XS.map(i=>getM(i,"neto")), sBruto = XS.map(i=>getM(i,"bruto")),
+        sDed = XS.map(i=>getM(i,"ded"));
+
+  // evolución
+  const ev = [
+    {k:"bruto", t:"Bruto (total devengado)", c:"var(--bruto)", data:sBruto, opacity:.8, w:1.3},
+    {k:"neto", t:"Neto (líquido a percibir)", c:"var(--neto)", data:sNeto, opacity:.8, w:1.3},
+    {k:"ded", t:"Deducciones", c:"var(--ded)", data:sDed, dash:"4 3", opacity:.75, w:1.2},
+    {k:"neto_mm", t:"Neto · media 12 meses", c:"var(--dpo)", data:mm12(sNeto), w:3},
+  ];
+  leyenda(document.getElementById("ley-evol"), ev, render);
+  lineas(document.getElementById("c-evol"), {
+    xs:XS, series:ev.map(s=>({...s, on:VIS[s.k]})),
+    tipHTML: k => {
+      const i=XS[k], m=PORCLAVE.get(i);
+      if(!m) return `<b>${MES[i%12]} de ${Math.floor(i/12)}</b><div class="vacio">sin recibo</div>`;
+      return `<b>${MES[m.m-1]} de ${m.y}</b><table>
+        <tr><td class="k">Bruto</td><td>${eur(m.bruto)}</td></tr>
+        <tr><td class="k">Deducciones</td><td>${eur(m.ded)}</td></tr>
+        <tr><td class="k">Neto</td><td><b>${eur(m.neto)}</b></td></tr>
+        <tr><td class="k">IRPF</td><td>${eur(m.irpf)} · ${pct(m.irpfPct)}</td></tr>
+        <tr><td class="k">Cotización</td><td>${eur(m.ss)}</td></tr></table>`;
+    }
+  });
+
+  // IPC
+  const sReal = XS.map(i=>getM(i,"netoReal"));
+  const ipcSerie = [
+    {k:"neto", t:"Neto nominal (mes)", c:"var(--bruto)", data:sNeto, opacity:.55, w:1.2},
+    {k:"neto_real", t:"Neto real (mes)", c:"var(--neto)", data:sReal, opacity:.45, w:1.2},
+    {k:"neto_real_mm", t:"Neto real · media 12 meses", c:"var(--dpo)", data:mm12(sReal), w:2.6},
+  ];
+  leyenda(document.getElementById("ley-ipc"), ipcSerie, render);
+  lineas(document.getElementById("c-ipc"), {
+    xs:XS, series:ipcSerie.map(s=>({...s, on:VIS[s.k]})),
+    tipHTML: k => {
+      const i=XS[k], m=PORCLAVE.get(i);
+      if(!m) return `<b>${MES[i%12]} de ${Math.floor(i/12)}</b><div class="vacio">sin recibo</div>`;
+      return `<b>${MES[m.m-1]} de ${m.y}</b><table>
+        <tr><td class="k">Neto nominal</td><td>${eur(m.neto)}</td></tr>
+        <tr><td class="k">Neto real</td><td><b>${eur(m.netoReal)}</b></td></tr>
+        <tr><td class="k">IPC</td><td>${num2(m.ipc)}</td></tr></table>`;
+    }
+  });
+  {
+    const infl = (primero && ultimo && primero.ipcMedio && ultimo.ipcMedio)
+      ? (ultimo.ipcMedio/primero.ipcMedio-1)*100 : null;
+    document.getElementById("nota-ipc").innerHTML = infl==null ? "" :
+      `Entre los años completos ${primero.year} y ${ultimo.year} el IPC general medio subió ` +
+      `<b>+${infl.toFixed(1)} %</b>. El neto anual pasó de ${eur0(primero.neto)} a ${eur0(ultimo.neto)} nominales ` +
+      `(${varNom>=0?"+":""}${varNom.toFixed(1)} %), es decir ${eur0(primero.netoReal)} → ${eur0(ultimo.netoReal)} ` +
+      `en euros de ${ref.clave ? MES[+ref.clave.slice(5,7)-1]+" de "+ref.clave.slice(0,4) : "el último mes"}. ` +
+      `<span class="vacio">IPC general nacional (INE), base 2025=100.</span>`;
+  }
+
+  // composición
+  const cats = [
+    ["salario_base","Salario base","var(--base)"],["antiguedad","Antigüedad","var(--ant)"],
+    ["objetivos","Objetivos / bonus","var(--dpo)"],["variable","Retribución variable","var(--var)"],
+    ["pagas","Pagas extra","var(--pagas)"],["atrasos","Atrasos","var(--atr)"],
+    ["dietas","Dietas","var(--dieta)"],["otros","Otros devengos","var(--otros)"],
+    ["especie","Salario en especie","var(--esp)"],
+  ];
+  const comp = cats.map(([k,t,c])=>({k, t, c, data:XS.map(i=>{ const m=PORCLAVE.get(i); return m ? (m.cats[k]||0) : null; })}));
+  leyenda(document.getElementById("ley-comp"), comp, render);
+  apiladas(document.getElementById("c-comp"), {
+    xs:XS, series:comp.map(s=>({...s, on:VIS[s.k]})),
+    tipHTML: k => {
+      const i=XS[k], m=PORCLAVE.get(i);
+      if(!m) return `<b>${MES[i%12]} de ${Math.floor(i/12)}</b><div class="vacio">sin recibo</div>`;
+      const filas = comp.filter(s=>VIS[s.k]!==false && m.cats[s.k]).map(s=>[s.t, m.cats[s.k]]);
+      const total = filas.reduce((a,[,v])=>a+v,0);
+      return `<b>${MES[m.m-1]} de ${m.y}</b><table>` +
+        filas.map(([t,v])=>`<tr><td class="k">${t}</td><td>${eur(v)}</td></tr>`).join("") +
+        `<tr><td class="k"><b>Suma</b></td><td><b>${eur(total)}</b></td></tr></table>`;
+    }
+  });
+
+  // extras
+  const ext = [
+    {k:"pagas", t:"Pagas extra", c:"var(--pagas)", data:ANIOS.map(a=>a.pagas)},
+    {k:"objetivos", t:"Objetivos / bonus", c:"var(--dpo)", data:ANIOS.map(a=>a.objetivos)},
+    {k:"variable", t:"Retribución variable", c:"var(--var)", data:ANIOS.map(a=>a.variable)},
+    {k:"atrasos", t:"Atrasos", c:"var(--atr)", data:ANIOS.map(a=>a.atrasos)},
+    {k:"dietas", t:"Dietas", c:"var(--dieta)", data:ANIOS.map(a=>a.dietas)},
+  ];
+  leyenda(document.getElementById("ley-extras"), ext, render);
+  barras(document.getElementById("c-extras"), {
+    xs: ANIOS.map((a,i)=>i), etiqueta: i=>etqAnio(ANIOS[i]),
+    series: ext.map(s=>({...s, on:VIS[s.k]})),
+    tipHTML: i => { const a=ANIOS[i];
+      return `<b>${a.year}</b> ${a.completo?"":'<span class="tag">incompleto</span>'}
+        <table>${ext.map(s=>`<tr><td class="k">${s.t}</td><td>${eur(s.data[i])}</td></tr>`).join("")}
+        <tr><td class="k">Meses</td><td>${a.n}</td></tr></table>`; }
+  });
+
+  // anual
+  const an = [
+    {k:"a_bruto", t:"Bruto anual", c:"var(--bruto)", data:ANIOS.map(a=>a.bruto)},
+    {k:"a_neto", t:"Neto anual", c:"var(--neto)", data:ANIOS.map(a=>a.neto)},
+    {k:"neto_real", t:"Neto anual real", c:"var(--dpo)", data:ANIOS.map(a=>a.netoReal)},
+  ];
+  leyenda(document.getElementById("ley-anual"), an, render);
+  barras(document.getElementById("c-anual"), {
+    xs: ANIOS.map((a,i)=>i), etiqueta: i=>etqAnio(ANIOS[i]),
+    series: an.map(s=>({...s, on:VIS[s.k]})),
+    tipHTML: i => { const a=ANIOS[i];
+      return `<b>${a.year}</b> ${a.completo?"":'<span class="tag">incompleto</span>'}
+        <table><tr><td class="k">Bruto</td><td>${eur(a.bruto)}</td></tr>
+        <tr><td class="k">Neto</td><td>${eur(a.neto)}</td></tr>
+        <tr><td class="k">Neto real</td><td>${eur(a.netoReal)}</td></tr>
+        <tr><td class="k">Neto medio</td><td>${eur(a.netoMesMedio)}</td></tr></table>`; }
+  });
+
+  // fiscal
+  const fis = [
+    {k:"irpf", t:"IRPF retenido", c:"var(--irpf)", data:ANIOS.map(a=>a.irpf)},
+    {k:"ss", t:"Cotización", c:"var(--bruto)", data:ANIOS.map(a=>a.ss)},
+  ];
+  leyenda(document.getElementById("ley-fiscal"), [...fis, {k:"irpf_pct",t:"Tipo medio IRPF (%)",c:"var(--dpo)"}], render);
+  barras(document.getElementById("c-fiscal"), {
+    xs: ANIOS.map((a,i)=>i), etiqueta: i=>etqAnio(ANIOS[i]),
+    series: fis.map(s=>({...s, on:VIS[s.k]})),
+    tipHTML: i => { const a=ANIOS[i];
+      return `<b>${a.year}</b><table>
+        <tr><td class="k">IRPF</td><td>${eur(a.irpf)}</td></tr>
+        <tr><td class="k">Tipo medio</td><td>${pct(a.irpfPctMedio)}</td></tr>
+        <tr><td class="k">Cotización</td><td>${eur(a.ss)}</td></tr></table>`; }
+  });
+  if(VIS.irpf_pct!==false && ANIOS.length){
+    const svg = document.getElementById("c-fiscal");
+    const HH = +(svg.getAttribute("style")).replace(/[^\d.]/g,""), WW = svg.clientWidth||600;
+    const M={l:56,r:14,t:12,b:30}, w=WW-M.l-M.r, h=HH-M.t-M.b;
+    const vals = ANIOS.map(a=>a.irpfPctMedio), maxV=Math.max(...vals)*1.35;
+    const Y=v=>M.t+h-(v/maxV)*h, X=i=>M.l+(w/ANIOS.length)*(i+0.5);
+    let d=""; vals.forEach((v,i)=>{ d += (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)+" "; });
+    svg.appendChild(el("path",{d,fill:"none",stroke:"var(--dpo)","stroke-width":1.8,"stroke-dasharray":"5 3"}));
+    vals.forEach((v,i)=>{ if(i%2===0||ANIOS.length<8)
+      svg.appendChild(txt(X(i),Y(v)-5,v.toFixed(1)+"%",{anchor:"middle",fill:"var(--dpo)",size:10})); });
+  }
+
+  // poder adquisitivo
+  const datosReal = ANIOS.map(a=>({year:a.year, completo:a.completo, valor:a.netoReal,
+    varReal:a.varReal, varNom:a.varNom, etq:a.varEtq, ipc:a.ipcMedio, infl:a.infl, neto:a.neto, n:a.n}));
+  barrasReal(document.getElementById("c-real"), {
+    datos: datosReal,
+    tipHTML: i => { const a=datosReal[i];
+      const filas=[["Neto nominal",eur(a.neto)],["IPC medio",num2(a.ipc)],
+        ["Inflación",a.infl==null?"—":pct(a.infl)],["Neto real",eur(a.valor)]];
+      if(a.varReal!=null) filas.push(["Variación real",`${a.varReal>=0?"+":""}${a.varReal.toFixed(2)} %`]);
+      if(a.varNom!=null) filas.push(["Variación nominal",`${a.varNom>=0?"+":""}${a.varNom.toFixed(2)} %`]);
+      return `<b>${a.year}</b> ${a.completo?"":'<span class="tag">incompleto</span>'}
+        <table>${filas.map(([k,v])=>`<tr><td class="k">${k}</td><td>${v}</td></tr>`).join("")}</table>
+        ${a.etq?`<div class="vacio" style="margin-top:3px">${a.etq}</div>`:""}`; }
+  });
+  document.getElementById("nota-real").innerHTML =
+    `<span class="vacio">Barras: neto anual deflactado con el IPC de cada mes. Encima, variación real ` +
+    `respecto al año anterior; en gris los años incompletos.</span>`;
+
+  // tabla anual del poder adquisitivo
+  const cabR = ["Año","Neto nominal","Neto real","Var. real","IPC medio","Inflación","Var. nominal","Meses"];
+  let htmlR = "<thead><tr>"+cabR.map(c=>`<th>${c}</th>`).join("")+"</tr></thead><tbody>";
+  datosReal.forEach(a=>{
+    const f = v => v==null?"—":`${v>=0?"+":""}${v.toFixed(2)} %`;
+    htmlR += `<tr><td>${a.year}${a.completo?"":' <span class="tag">*</span>'}</td>
+      <td>${eur(a.neto)}</td><td><b>${eur(a.valor)}</b></td>
+      <td style="color:${a.varReal==null?"inherit":(a.varReal>=0?"var(--neto)":"var(--ded)")}">${f(a.varReal)}` +
+      (a.etq?` <span class="vacio" style="font-size:10.5px">${a.etq}</span>`:"")+`</td>
+      <td>${num2(a.ipc)}</td><td>${f(a.infl)}</td><td>${f(a.varNom)}</td><td>${a.n}</td></tr>`;
+  });
+  document.getElementById("tabla-real").innerHTML = htmlR+"</tbody>";
+
+  // tabla mensual
+  const selA = document.getElementById("fanno");
+  const ops = ["todos", ...ANIOS.map(a=>String(a.year)).reverse()];
+  const actual = selA.value;
+  selA.innerHTML = ops.map(v=>`<option value="${v}">${v==="todos"?"Todos los meses":"Año "+v}</option>`).join("");
+  selA.value = ops.includes(actual) ? actual : "todos";
+  selA.onchange = ()=>tablaMensual(selA.value);
+  tablaMensual(selA.value);
+
+  tablaRecibos();
+  notas();
+}
+
+function tablaMensual(filtro){
+  const cab = [["Mes",1],["Bruto",1],["S. base",1],["Antig.",0],["Objetivos",0],["Variable",1],
+    ["Pagas",1],["Atrasos",0],["Dietas",0],["Otros",0],["Base SS",0],["Deducc.",1],["IRPF %",1],["Neto",1]];
+  const filas = MESES.filter(m=>filtro==="todos"||String(m.y)===filtro).slice().reverse();
+  let html = "<thead><tr>"+cab.map(([c,p])=>`<th class="${p?"":"sec"}">${c}</th>`).join("")+"</tr></thead><tbody>";
+  filas.forEach(m=>{
+    const c = m.cats||{};
+    html += `<tr><td>${MES[m.m-1].slice(0,3)} ${m.y}${m.avisos.length?' <span class="tag warn" title="'+m.avisos.join(" · ").replace(/"/g,"&quot;")+'">!</span>':''}</td>
+      <td>${eur(m.bruto)}</td><td>${eur(c.salario_base)}</td><td class="sec">${eur(c.antiguedad)}</td>
+      <td class="sec">${eur(c.objetivos)}</td><td>${eur(c.variable)}</td><td>${eur(c.pagas)}</td>
+      <td class="sec">${eur(c.atrasos)}</td><td class="sec">${eur(c.dietas)}</td><td class="sec">${eur(c.otros)}</td>
+      <td class="sec">${eur(m.baseSS)}</td><td>${eur(m.ded)}</td><td>${pct(m.irpfPct)}</td>
+      <td><b>${eur(m.neto)}</b></td></tr>`;
+  });
+  document.getElementById("tabla").innerHTML = html+"</tbody>";
+}
+
+function tablaRecibos(){
+  const t = document.getElementById("tabla-recibos");
+  const lista = RECIBOS.slice().sort((a,b)=>{
+    const ka=(a.anio||0)*12+(a.mes||0), kb=(b.anio||0)*12+(b.mes||0);
+    return kb-ka || (a.archivo||"").localeCompare(b.archivo||"");
+  });
+  document.getElementById("cuenta-recibos").textContent =
+    `${lista.length} fichero${lista.length===1?"":"s"} · ${MESES.length} mes${MESES.length===1?"":"es"} en las gráficas`;
+  if(!lista.length){ t.innerHTML=""; return; }
+  let html = "<thead><tr><th>Periodo</th><th>Bruto</th><th>Neto</th><th>Fichero</th><th>Estado</th><th></th></tr></thead><tbody>";
+  lista.forEach(r=>{
+    const ok = r.avisos && r.avisos.length===0;
+    html += `<tr><td>${r.mes?MES[r.mes-1].slice(0,3)+" "+r.anio:"—"}</td>
+      <td>${eur(r.bruto)}</td><td>${eur(r.neto)}</td>
+      <td style="text-align:left" title="${(r.archivo||"").replace(/"/g,"&quot;")}">${(r.archivo||"").slice(0,42)}</td>
+      <td>${ok?'<span class="tag ok">ok</span>':'<span class="tag warn" title="'+(r.avisos||[]).join(" · ").replace(/"/g,"&quot;")+'">revisar</span>'}</td>
+      <td><button class="borrar" data-id="${r.id}" title="Quitar">✕</button></td></tr>`;
+  });
+  t.innerHTML = html+"</tbody>";
+  t.querySelectorAll("button.borrar").forEach(b=>{
+    b.onclick = async ()=>{
+      await borraRecibo(b.dataset.id);
+      RECIBOS = await leeRecibos();
+      agrega(); render();
+    };
+  });
+}
+
+function notas(){
+  const malos = RECIBOS.filter(r=>r.avisos && r.avisos.length);
+  const total = RECIBOS.length;
+  document.getElementById("n-metodo").innerHTML =
+    `<b>Cómo se leen los recibos.</b> El PDF se procesa en tu navegador: se extraen las palabras con su ` +
+    `posición, se agrupan en filas y se buscan los conceptos habituales (salario base, antigüedad, ` +
+    `pagas extra, atrasos, dietas, retribución en especie) y los totales (devengado, a deducir, líquido). ` +
+    `Si la maqueta no trae los totales etiquetados, se resuelven con la aritmética bruto − deducciones = líquido. ` +
+    `Los recibos volcados a texto con celdas separadas por <code>|</code> también se aceptan. ` +
+    `Ningún dato sale de este equipo: no hay peticiones de red ni servidores.`;
+  document.getElementById("n-calidad").innerHTML =
+    `<b>Qué revisar.</b> Cada recibo se comprueba solo: bruto − deducciones debe dar el líquido y la suma ` +
+    `de conceptos debe cuadrar con el total devengado. Los que no cuadran aparecen con <span class="tag warn">!</span> ` +
+    `en la tabla de recibos y en el detalle mensual; las cifras se muestran igual, porque son las del documento. ` +
+    (total ? `Ahora mismo hay ${malos.length} recibo${malos.length===1?"":"s"} con algún aviso de ${total}. ` : "") +
+    `Los años marcados con * no tienen los doce meses y quedan fuera de las comparaciones anuales.`;
+}
+
+/* ============================ carga de ficheros ============================ */
+function b64bytes(b64){
+  const bin = atob(b64);
+  const a = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
+  return a;
+}
+function estado(txt){ document.getElementById("estado").textContent = txt; }
+
+async function procesaFicheros(files){
+  const lista = [...files];
+  let ok=0, mal=0, duplicados=0; const sinReconocer=[];
+  const vistos = new Set(RECIBOS.map(x=>`${x.anio}-${x.mes}-${(x.bruto||0).toFixed(2)}-${(x.neto||0).toFixed(2)}`));
+  for(let i=0;i<lista.length;i++){
+    const f = lista[i];
+    estado(`Leyendo ${i+1} de ${lista.length}: ${f.name}`);
+    try{
+      const recs = await Nominas.leerArchivo(f);
+      for(const r of recs){
+        if(!r.anio || !r.mes || (r.bruto == null && r.neto == null)){
+          mal++; sinReconocer.push(f.name);
+          continue;
+        }
+        r.id = `${r.anio}-${String(r.mes).padStart(2,"0")}-${f.name}`;
+        // misma nómina subida con otro nombre: no se suma dos veces
+        const clave = `${r.anio}-${r.mes}-${(r.bruto||0).toFixed(2)}-${(r.neto||0).toFixed(2)}`;
+        if(vistos.has(clave) && !RECIBOS.some(x=>x.id===r.id)){ duplicados++; continue; }
+        vistos.add(clave);
+        await guardaRecibos([r]);
+        ok++;
+      }
+    }catch(e){
+      mal++;
+      console.error(f.name, e);
+    }
+    await new Promise(r=>setTimeout(r,0));
+  }
+  RECIBOS = await leeRecibos();
+  agrega(); render();
+  estado(`Listo: ${ok} recibo${ok===1?"":"s"} añadido${ok===1?"":"s"}` +
+    (duplicados ? ` · ${duplicados} duplicado${duplicados===1?"":"s"} ignorado${duplicados===1?"":"s"}` : "") +
+    (mal ? ` · ${mal} fichero${mal===1?"":"s"} descartado${mal===1?"":"s"} (sin datos de nómina reconocibles)` : "") + ".");
+}
+
+const zona = document.getElementById("zona");
+const entrada = document.getElementById("fichero");
+document.getElementById("zona").addEventListener("click", e=>{
+  if(e.target.tagName!=="LABEL") entrada.click();
+});
+entrada.onchange = async ()=>{ await procesaFicheros(entrada.files); entrada.value=""; };
+["dragenter","dragover"].forEach(ev=>zona.addEventListener(ev, e=>{
+  e.preventDefault(); zona.classList.add("drag");
+}));
+["dragleave","drop"].forEach(ev=>zona.addEventListener(ev, e=>{
+  e.preventDefault(); zona.classList.remove("drag");
+}));
+zona.addEventListener("drop", async e=>{
+  if(e.dataTransfer.files.length) await procesaFicheros(e.dataTransfer.files);
+});
+
+/* ============================ copias y vaciado ============================ */
+document.getElementById("btn-json").onclick = ()=>{
+  const datos = {version:1, generado:new Date().toISOString(), recibos:RECIBOS};
+  const blob = new Blob([JSON.stringify(datos,null,1)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "nominas-copia.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+};
+document.getElementById("fichero-json").onchange = async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const d = JSON.parse(await f.text());
+    const lista = Array.isArray(d) ? d : (d.recibos||[]);
+    const buenos = lista.filter(r=>r.id && r.anio && r.mes);
+    await guardaRecibos(buenos);
+    RECIBOS = await leeRecibos();
+    agrega(); render();
+    estado(`Copia restaurada: ${buenos.length} recibos.`);
+  }catch(err){ estado("No se ha podido leer la copia: "+err.message); }
+  e.target.value = "";
+};
+document.getElementById("btn-vaciar").onclick = async ()=>{
+  if(!confirm("¿Borrar todos los recibos guardados en este navegador?")) return;
+  await borraTodo();
+  RECIBOS = []; agrega(); render();
+  estado("Datos borrados.");
+};
+
+/* ============================ arranque ============================ */
+document.getElementById("tema").onclick = e=>{
+  document.body.classList.toggle("light");
+  e.target.textContent = document.body.classList.contains("light") ? "Tema oscuro" : "Tema claro";
+  render();
+};
+let tResize;
+addEventListener("resize", ()=>{ clearTimeout(tResize); tResize=setTimeout(render,150); });
+addEventListener("scroll", hideTip, {passive:true});
+
+(async function arranque(){
+  pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(
+    new Blob([b64bytes(WORKER_B64)], {type:"text/javascript"}));
+  try{
+    await abreDB();
+    RECIBOS = await leeRecibos();
+  }catch(e){
+    estado("Este navegador no permite guardar datos locales: "+e.message);
+  }
+  agrega();
+  render();
+})();
+</script>
+</body>
+</html>

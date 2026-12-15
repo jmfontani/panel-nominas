@@ -1,0 +1,8 @@
+# datos personales y copias exportadas desde la aplicación
+nominas-copia*.json
+
+# fuentes de pdf.js (las descarga build_app.py)
+app_fuentes/
+
+# sistema
+.DS_Store
