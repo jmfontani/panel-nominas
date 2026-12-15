@@ -9,6 +9,9 @@ el fichero se abre con doble clic y todo el proceso ocurre en la propia pestaña
 recibos se guardan en el almacenamiento local del navegador (IndexedDB) para que puedas
 ir añadiendo meses sin repetir los anteriores.
 
+Se puede usar directamente en <https://jmfontani.github.io/panel-nominas/> o descargando
+`index.html` y abriéndolo sin conexión.
+
 ## Uso
 
 1. Abre `index.html` (doble clic, o publicarlo en GitHub Pages y entrar por la URL).
