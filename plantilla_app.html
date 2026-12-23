@@ -121,6 +121,16 @@ code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:11.5px}
   font-weight:600;padding:3px 4px;border-bottom:1px solid var(--line)}
 .desglose table td{padding:4px;border-bottom:1px solid var(--line);vertical-align:top}
 .desglose table td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);cursor:pointer;user-select:none}
+.chk input{accent-color:var(--bruto);cursor:pointer}
+.aviso-box{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:10px;
+  padding:11px 14px;font-size:12.5px;line-height:1.6;color:var(--tx);margin-bottom:14px}
+.vrow{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.vrow .ico{font-weight:700;text-align:center}
+.vrow .nom b{font-weight:650}
+.vrow .nom span{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}
+.vrow .res{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vrow .lista{grid-column:2/-1;font-size:11.5px;color:var(--mut);margin-top:2px}
 .guia{max-width:940px}
 .guia h3{font-size:13px;margin:22px 0 6px;font-weight:650;color:var(--tx);letter-spacing:.01em}
 .guia h3:first-of-type{margin-top:6px}
@@ -170,6 +180,8 @@ table.tabla-guia code{font-size:11px}
       <button id="btn-json">Guardar copia</button>
       <label class="btn" for="fichero-json">Restaurar copia</label>
       <input type="file" id="fichero-json" accept=".json" style="display:none">
+      <label class="chk" title="Comprueba la coherencia interna de cada recibo">
+        <input type="checkbox" id="chk-verif"> Verificación</label>
       <button id="btn-vaciar" class="danger">Vaciar</button>
       <button id="tema">Tema claro</button>
     </div>
@@ -263,6 +275,11 @@ table.tabla-guia code{font-size:11px}
   <div class="card solo-con-datos" style="margin-top:16px">
     <div class="top"><h2>Tu última nómina, línea a línea</h2></div>
     <div id="desglose-nomina"></div>
+  </div>
+
+  <div class="card" id="card-verif" style="margin-top:16px;display:none">
+    <div class="top"><h2>Verificación de los recibos</h2></div>
+    <div id="verificacion"></div>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -808,6 +825,7 @@ function render(){
     document.getElementById("nota-ipc").textContent="";
     notas();
     desgloseNomina();
+    pintaVerificacion();
     return;
   }
 
@@ -1033,6 +1051,7 @@ function render(){
   tablaRecibos();
   notas();
   desgloseNomina();
+  pintaVerificacion();
 }
 
 const DESTINO = {
@@ -1047,6 +1066,71 @@ const DESTINO = {
   anticipo: ["Anticipo", "devolución de un adelanto", "var(--otros)"],
   otro: ["Otras", "", "var(--otros)"]
 };
+
+let VERIF = false;
+try { VERIF = localStorage.getItem("verif") === "1"; } catch(e){ /* sin almacenamiento */ }
+
+const CHECKS = [
+  ["cuadre", "Cuadre del recibo", "bruto, deducciones y líquido a percibir", "error"],
+  ["cotizacion", "Cotización", "suma de las líneas de cotización frente al total de aportaciones", "aviso"],
+  ["signos", "Signos", "que ningún importe de cotización o de IRPF venga en negativo", "error"],
+  ["conceptos", "Conceptos", "suma de las líneas de devengo frente al total devengado", "aviso"],
+  ["tope", "Tope legal", "base de cotización frente al tope máximo del año", "aviso"],
+  ["lectura", "Lectura", "que todas las etiquetas de deducción se reconozcan", "info"]
+];
+
+function pintaVerificacion(){
+  const card = document.getElementById("card-verif");
+  const cont = document.getElementById("verificacion");
+  if(!card || !cont) return;
+  if(!VERIF){ card.style.display = "none"; return; }
+  card.style.display = "";
+
+  const agg = {};
+  RECIBOS.forEach(function(r){
+    (r.verificacion || []).forEach(function(c){
+      const a = agg[c.id] || (agg[c.id] = { ok: 0, ko: [], nivel: c.nivel });
+      if(c.ok) a.ok++;
+      else a.ko.push({ periodo: (r.mes ? MES[r.mes-1] + " " + r.anio : r.archivo), archivo: r.archivo, detalle: c.detalle });
+    });
+  });
+
+  let totalOk = 0, totalKo = 0;
+  let html = '<div class="aviso-box"><b>Esto es una lectura automática del recibo y puede equivocarse.</b> ' +
+    'Un aviso no significa que tu nómina esté mal: puede ser una etiqueta rara, un importe atribuido a la ' +
+    'columna que no es o una maqueta antigua con menos detalle. Antes de dar nada por bueno o por malo, ' +
+    'compruébalo contra el PDF original y, si hace falta, contra tu convenio o la Seguridad Social. ' +
+    'Las cifras de las gráficas son las del documento; estas comprobaciones solo miran si cuadran entre sí.</div>';
+
+  html += '<div class="nota" style="margin-bottom:8px">Se verifica la coherencia interna de cada recibo, ' +
+    'sin comparar con ningún dato externo salvo el tope legal de cotización.</div>';
+
+  CHECKS.forEach(function(def){
+    const a = agg[def[0]];
+    if(!a) return;
+    const ok = a.ko.length === 0;
+    totalOk += a.ok; totalKo += a.ko.length;
+    const color = ok ? "var(--neto)" : (def[3] === "error" ? "var(--ded)" : a.nivel === "info" ? "var(--dim)" : "var(--dpo)");
+    const marca = ok ? "✓" : (def[3] === "error" ? "✕" : a.nivel === "info" ? "i" : "!");
+    html += '<div class="vrow"><div class="ico" style="color:' + color + '">' + marca + '</div>' +
+      '<div class="nom"><b>' + def[1] + '</b><span>Se verifica: ' + def[2] + '</span></div>' +
+      '<div class="res" style="color:' + (ok ? "var(--mut)" : color) + '">' +
+      (ok ? a.ok + " recibos, sin incidencias" : a.ko.length + " de " + (a.ok + a.ko.length) + " con aviso") +
+      '</div>';
+    if(!ok) html += '<div class="lista">' +
+      a.ko.slice(0, 4).map(function(x){ return x.periodo + (x.detalle ? " — " + x.detalle : ""); }).join(" · ") +
+      (a.ko.length > 4 ? " · y " + (a.ko.length - 4) + " más" : "") + '</div>';
+    html += '</div>';
+  });
+
+  html += '<div class="nota" style="margin-top:12px">' +
+    (totalKo === 0
+      ? "Las " + CHECKS.length + " comprobaciones pasan en todos los recibos cargados."
+      : totalKo + " incidencias en " + totalOk + " comprobaciones superadas.") +
+    ' Los recibos con incidencias llevan una marca en la tabla de recibos.</div>';
+
+  cont.innerHTML = html;
+}
 
 function desgloseNomina(){
   const cont = document.getElementById("desglose-nomina");
@@ -1186,7 +1270,7 @@ function tablaRecibos(){
     html += `<tr><td>${r.mes?MES[r.mes-1].slice(0,3)+" "+r.anio:"—"}</td>
       <td>${eur(r.bruto)}</td><td>${eur(r.neto)}</td>
       <td style="text-align:left" title="${(r.archivo||"").replace(/"/g,"&quot;")}">${(r.archivo||"").slice(0,42)}</td>
-      <td>${ok?'<span class="tag ok">ok</span>':'<span class="tag warn" title="'+(r.avisos||[]).join(" · ").replace(/"/g,"&quot;")+'">revisar</span>'}</td>
+      <td>${!VERIF?'<span class="vacio">—</span>':(ok?'<span class="tag ok">ok</span>':'<span class="tag warn" title="'+(r.avisos||[]).join(" · ").replace(/"/g,"&quot;")+'">revisar</span>')}</td>
       <td><button class="borrar" data-id="${r.id}" title="Quitar">✕</button></td></tr>`;
   });
   t.innerHTML = html+"</tbody>";
@@ -1291,6 +1375,16 @@ document.getElementById("btn-demo").onclick = async ()=>{
 };
 
 /* ============================ copias y vaciado ============================ */
+(function(){
+  const chk = document.getElementById("chk-verif");
+  chk.checked = VERIF;
+  chk.onchange = function(){
+    VERIF = chk.checked;
+    try { localStorage.setItem("verif", VERIF ? "1" : "0"); } catch(e){ /* nada */ }
+    render();
+  };
+})();
+
 document.getElementById("btn-json").onclick = ()=>{
   const datos = {version:1, generado:new Date().toISOString(), recibos:RECIBOS};
   const blob = new Blob([JSON.stringify(datos,null,1)], {type:"application/json"});

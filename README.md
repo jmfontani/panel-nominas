@@ -45,6 +45,12 @@ salarios o añadir años.
 - **Presión fiscal**: IRPF y cotización anuales, con el tipo medio de retención.
 - **Tu última nómina, línea a línea**: reparto del último recibo entre Seguridad Social, IRPF y
   líquido, con cada contingencia (tipo, importe y para qué sirve) tal como aparece en el documento.
+- **Verificación opcional** (casilla en la cabecera): comprueba que cada recibo cuadra consigo
+  mismo —bruto menos deducciones igual a líquido, líneas de cotización frente al total de
+  aportaciones, signos de los importes, líneas de devengo frente al total devengado, base de
+  cotización frente al tope legal del año y etiquetas reconocidas—. Va desactivada por defecto,
+  dice qué datos verifica en cada comprobación y avisa de que es una lectura automática que
+  puede equivocarse y no sustituye a revisar el PDF original.
 - **Entender tu nómina**: guía con el desglose de tu último recibo, el significado de cada
   concepto (qué cotiza y qué tributa), los tipos de cotización del año y cómo funciona la
   retención de IRPF, más cuatro comprobaciones para detectar un error.

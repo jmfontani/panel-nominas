@@ -53,7 +53,9 @@
     if (m) {
       const mes = mesDesdeNombre(m[2]);
       const a = t.match(/de\s+(\d{4})/);
-      if (mes) return { mes: mes, anio: a ? +a[1] : null };
+      const rango = t.match(/del\s*(\d{1,2})\s*de\s*[a-záéíóú]+\s*al\s*(\d{1,2})\s*de\s*[a-záéíóú]+/i);
+      if (mes) return { mes: mes, anio: a ? +a[1] : null,
+        diaIni: rango ? +rango[1] : null, diaFin: rango ? +rango[2] : null };
     }
     m = t.match(/\b(\d{1,2})\s+([a-záéíóú]{3,})\s+(?:de\s+)?(\d{4})\b/i);
     if (m) {
@@ -185,6 +187,12 @@
 
   const OBSOLETO = /seg[-. ]?social atrasos|seg\. social/;
 
+  // tope de la base de cotización por contingencias comunes (€/mes), Seguridad Social
+  const TOPES = { 2023: 4495.50, 2024: 4720.50, 2025: 4909.50, 2026: 5101.20 };
+  const CLAVES_COTIZA = ["cc", "desempleo", "formacion", "mei", "solidaridad", "atep", "fogasa"];
+  const fmt2 = v => (Math.round(v * 100) / 100).toLocaleString("es-ES",
+    { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
   // ---------------------------------------------------------------- PDF
   function nuevoRecibo() {
     return {
@@ -203,6 +211,10 @@
       const filas = agrupaFilas(pagina);
       const texto = filas.map(textoFila).join("\n");
       if (!r.periodo && indice === 0) r.periodo = detectaPeriodo(texto);
+      if (r.dias == null) {
+        const dm = texto.match(/total\s+d[ií]as\s*([\d.,]+)/i);
+        if (dm) r.dias = aNumero(dm[1]);
+      }
       if (!cols) cols = columnasDeCabecera(filas);
 
       for (const fila of filas) {
@@ -253,6 +265,7 @@
           r.baseSS = importes[0].valor;
           continue;
         }
+        if (/periodo de liquidacion|total d[ií]as|fecha de (alta|baja|antig)|n[ºo] de d[ií]as/.test(t)) continue;
         if (/(^|\s)devengos\b/.test(t)) { fase = "dev"; haySecciones = true; continue; }
         if (/(^|\s)deducciones\b/.test(t)) { fase = "ded"; haySecciones = true; continue; }
         if (!importes.length) continue;
@@ -287,7 +300,10 @@
 
     recibos.push(r);
     for (const rec of recibos) {
-      if (!haySecciones || rec.bruto == null || rec.neto == null) resolverLegacy(paginas, rec);
+      if (!haySecciones || rec.bruto == null || rec.neto == null) {
+        resolverLegacy(paginas, rec);
+        rec.legacy = true;
+      }
     }
     return recibos;
   }
@@ -337,6 +353,7 @@
     let salario = false;
     filas.forEach(f => {
       const et = etiquetaDe(f);
+      if (/periodo de liquidacion|total d[ií]as|fecha de (alta|baja|antig)/.test(normaliza(et))) return;
       const imp = importesDe(f);
       if (!et && imp.length === 1 && !salario && imp[0].x < maxX * 0.7) {
         r.devengos.push({ etiqueta: "Salario base", valor: imp[0].valor, atrasos: null });
@@ -384,7 +401,7 @@
     const r = {
       periodo: detectaPeriodo(texto), devengos: [], deducciones: {}, detalleDed: [], bruto: null,
       deduccionesTotal: null, neto: null, ss: null, irpf: null, irpfPct: null,
-      baseSS: null, avisos: []
+      baseSS: null, dias: null, avisos: []
     };
     let especie = false, enDed = false, fin = false;
     const RE_NUM = /(-?\d{1,3}(?:\.\d{3})*,\d{2}-?)\s*$/;
@@ -450,7 +467,7 @@
     const avisos = [];
     const cats = { salario_base: 0, antiguedad: 0, objetivos: 0, variable: 0, pagas: 0,
       atrasos: 0, dietas: 0, especie: 0, otros: 0 };
-    let sumaTotal = 0, bruto = 0, ded = 0, neto = 0, ss = 0, irpf = 0, baseSS = null;
+    let sumaTotal = 0, bruto = 0, ded = 0, neto = 0, ss = 0, irpf = 0, baseSS = null, legacy = false;
     let pct = null, detalle = [], detalleDed = [];
     const varios = lista.length > 1;
 
@@ -465,6 +482,7 @@
       }
       sumaTotal += suma;
       if (r.detalleDed) detalleDed = detalleDed.concat(r.detalleDed);
+      if (r.legacy) legacy = true;
       bruto += r.bruto || 0;
       ded += r.deduccionesTotal || 0;
       neto += r.neto || 0;
@@ -479,11 +497,58 @@
     }
 
     const hayTotales = lista.some(r => r.bruto != null && r.neto != null);
-    if (!hayTotales) avisos.push("no se han encontrado los totales");
-    else if (ded && Math.abs(bruto - ded - neto) > 0.06) avisos.push("bruto − deducciones no cuadra con el líquido");
-    if (bruto && sumaTotal && Math.abs(sumaTotal - bruto) > 0.06) avisos.push("los conceptos no suman el total devengado");
-
     const per = lista[0].periodo || {};
+
+    // --- comprobaciones: solo se marca lo que se deduce del propio documento
+    const ver = [];
+    const add = (id, nivel, ok, texto, detalle) =>
+      ver.push({ id: id, nivel: nivel, ok: !!ok, texto: texto, detalle: detalle || "" });
+
+    const okCuadre = hayTotales && (!ded || Math.abs(bruto - ded - neto) <= 0.05);
+    add("cuadre", "error", okCuadre,
+      hayTotales ? "Bruto menos deducciones es el líquido" : "No se han encontrado los totales del recibo",
+      hayTotales ? fmt2(bruto) + " − " + fmt2(ded) + " = " + fmt2(neto) + " (líquido " + fmt2(neto) + ")" : "");
+
+    const cotiza = detalleDed.filter(d => CLAVES_COTIZA.indexOf(d.clave) >= 0);
+    const sumaCot = cotiza.reduce((a, d) => a + d.valor, 0);
+    if (cotiza.length && ss) {
+      const dif = Math.round((sumaCot - ss) * 100) / 100;
+      add("cotizacion", "aviso", Math.abs(dif) <= 0.25,
+        "Las líneas de cotización suman el total de aportaciones",
+        "suman " + fmt2(sumaCot) + " y el total dice " + fmt2(ss) +
+        (Math.abs(dif) > 0.25 ? " (diferencia " + fmt2(dif) + " €)" : ""));
+    }
+
+    const malSigno = detalleDed.filter(d => d.valor < 0 &&
+      (CLAVES_COTIZA.indexOf(d.clave) >= 0 || d.clave === "irpf"));
+    add("signos", "error", malSigno.length === 0,
+      "Los importes negativos son solo descuentos",
+      malSigno.map(d => d.etiqueta).join(", "));
+
+    if (bruto && sumaTotal) {
+      add("conceptos", legacy ? "info" : "aviso", Math.abs(sumaTotal - bruto) <= 0.06,
+        legacy ? "Maqueta antigua: no detalla todos los conceptos" : "Los conceptos suman el total devengado",
+        fmt2(sumaTotal) + " frente a " + fmt2(bruto));
+    }
+
+    const tope = TOPES[per.anio];
+    if (baseSS && tope) {
+      add("tope", "aviso", baseSS <= tope + 0.01,
+        "La base de cotización no pasa del tope legal",
+        "base " + fmt2(baseSS) + " frente al tope de " + fmt2(tope) + " € de " + per.anio);
+    }
+
+    const raras = detalleDed.filter(d => d.clave === "otro");
+    if (detalleDed.length) {
+      add("lectura", "info", raras.length === 0,
+        "Todas las líneas de deducción se reconocen",
+        raras.map(d => d.etiqueta + " " + fmt2(d.valor)).join(" · "));
+    }
+
+    for (const v of ver) if (!v.ok && v.nivel !== "info") {
+      const t = v.nivel === "error" ? "error: " : "";
+      if (!avisos.includes(t + v.texto)) avisos.push(t + v.texto);
+    }
     return {
       archivo: archivo, anio: per.anio || null, mes: per.mes || null,
       bruto: hayTotales ? Math.round(bruto * 100) / 100 : null,
@@ -496,6 +561,11 @@
       sumaDevengos: Math.round(sumaTotal * 100) / 100,
       detalle: detalle,
       detalleDed: detalleDed,
+      verificacion: ver,
+      legacy: legacy,
+      dias: lista.reduce((a, r) => a + (r.dias || 0), 0) || null,
+      diaIni: per.diaIni != null ? per.diaIni : null,
+      diaFin: per.diaFin != null ? per.diaFin : null,
       recibos: lista.length,
       avisos: avisos
     };
