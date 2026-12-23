@@ -20,8 +20,8 @@ Se puede usar directamente en <https://jmfontani.github.io/panel-nominas/> o des
 3. Las gráficas se generan solas. La tabla «Recibos cargados» dice qué se ha leído bien
    y qué conviene revisar.
 
-También acepta volcados de texto del recibo (celdas separadas por `!`, como los exporta
-el sistema de nómina de Red.es) y ficheros PDF guardados sin extensión. Los nombres de fichero dan igual: el periodo se saca del
+También acepta volcados de texto del recibo (celdas separadas por `!`, como los exportan
+algunos programas de nómina) y ficheros PDF guardados sin extensión. Los nombres de fichero dan igual: el periodo se saca del
 contenido.
 
 ## Demostración con datos inventados
