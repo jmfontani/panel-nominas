@@ -96,6 +96,26 @@ Cuando falla, lo dice: el fichero aparece como «revisar» con el motivo, y pued
 corregirlo a mano exportando la copia JSON. Si un concepto concreto se clasifica en
 «otros», se puede ampliar el diccionario en `parser.js` (constante `CATEGORIAS`).
 
+## Actualizar el IPC
+
+La serie del índice va incrustada en `index.html` (INE, tabla 24077, base 2025 = 100).
+Hay dos formas de traer meses nuevos:
+
+- **Reconstruyendo**: `python3 ipc.py` descarga el índice y las variaciones del INE,
+  comprueba la variación anual publicada y reescribe `ipc.json`; luego
+  `python3 build_app.py` vuelve a generar el fichero. Es la vía recomendada: el dato
+  queda en el repositorio y se puede auditar.
+- **Desde la aplicación**: el botón «Cargar IPC» acepta un JSON de pares
+  `{"2027-01": 106.3}` (o el propio `ipc.json`) y un CSV de líneas `AAAA-MM;índice`.
+  Los valores se guardan en el navegador y se superponen a la serie incrustada; el
+  botón «Quitar IPC» los elimina. Se rechaza lo que no cuadra: meses mal escritos,
+  índices fuera de rango, valores que no coinciden con los meses ya conocidos (otra
+  base del índice) y saltos improbables frente al último mes.
+
+Al añadir meses, la referencia pasa a ser el último con índice, así que los valores
+«reales» se recalculan en euros de esa fecha. Los meses sin índice publicado se
+quedan sin neto real hasta que llegue su dato.
+
 ## Datos y privacidad
 
 - No se envía nada a ningún servidor. No hay `fetch`, ni balizas, ni análisis de uso.

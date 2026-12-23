@@ -4,5 +4,7 @@ nominas-copia*.json
 # fuentes de pdf.js (las descarga build_app.py)
 app_fuentes/
 
+.ipc_cache/
+
 # sistema
 .DS_Store

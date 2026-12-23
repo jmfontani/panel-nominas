@@ -181,6 +181,9 @@ table.tabla-guia code{font-size:11px}
       <button id="btn-json">Guardar copia</button>
       <label class="btn" for="fichero-json">Restaurar copia</label>
       <input type="file" id="fichero-json" accept=".json" style="display:none">
+      <label class="btn" for="fichero-ipc" title="Importa una serie del IPC (json o csv: AAAA-MM;índice)">Cargar IPC</label>
+      <input type="file" id="fichero-ipc" accept=".json,.csv,.txt" style="display:none">
+      <button id="btn-ipc-quitar" style="display:none" onclick="quitarIpc()">Quitar IPC</button>
       <label class="chk" title="Comprueba la coherencia interna de cada recibo">
         <input type="checkbox" id="chk-verif"> Verificación</label>
       <span id="verif-res" class="nota" style="font-size:11.5px"></span>
@@ -389,6 +392,66 @@ const kEur = v => Math.abs(v)>=1000 ? (v/1000).toLocaleString("es-ES",{maximumFr
 const pct = v => (v==null||isNaN(v)) ? "—" : v.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:2})+" %";
 const num2 = v => (v==null||isNaN(v)) ? "—" : v.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});
 const SVGN = "http://www.w3.org/2000/svg";
+
+/* ============================ serie del IPC ============================ */
+const IPC_BASE = JSON.parse(JSON.stringify(IPC));
+let IPC_EXTRA = {};
+try { IPC_EXTRA = JSON.parse(localStorage.getItem("ipc-extra") || "{}"); } catch(e){ IPC_EXTRA = {}; }
+Object.keys(IPC_EXTRA).forEach(k => { if(isFinite(IPC_EXTRA[k])) IPC[k] = IPC_EXTRA[k]; });
+
+function parseaIpc(texto){
+  const t = texto.trim();
+  if(t.startsWith("{") || t.startsWith("[")){
+    const d = JSON.parse(t);
+    const obj = d && d.valores ? d.valores : d;
+    if(!obj || typeof obj !== "object") throw new Error("el JSON no trae meses");
+    return obj;
+  }
+  const out = {};
+  texto.split(/\r?\n/).forEach(l => {
+    const m = l.match(/(\d{4})-(\d{2})[;,\t ]+([0-9]+(?:[.,][0-9]+)?)/);
+    if(m) out[m[1] + "-" + m[2]] = parseFloat(m[3].replace(",", "."));
+  });
+  if(!Object.keys(out).length) throw new Error("no se reconoce ningún mes (formato AAAA-MM;índice)");
+  return out;
+}
+
+function validarIpc(obj){
+  const claves = Object.keys(obj);
+  if(!claves.length) return "el fichero no trae meses";
+  for(const k of claves){
+    if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(k)) return "mes mal escrito: " + k;
+    const v = obj[k];
+    if(typeof v !== "number" || !isFinite(v) || v < 20 || v > 400) return "índice fuera de rango en " + k;
+  }
+  for(const k of claves){
+    if(IPC[k] != null && Math.abs(obj[k] / IPC[k] - 1) > 0.01)
+      return "los meses que ya tenías no coinciden (¿otra base de índice?): " + k;
+  }
+  const conocidos = Object.keys(IPC).sort();
+  const ultK = conocidos[conocidos.length - 1];
+  const nuevos = claves.filter(k => IPC[k] == null).sort();
+  if(ultK && nuevos.length){
+    const r = obj[nuevos[0]] / IPC[ultK];
+    if(r < 0.85 || r > 1.18) return "salto raro frente al último mes conocido (" + ultK + "): " + nuevos[0];
+  }
+  return null;
+}
+
+function pintaBotonIpc(){
+  const b = document.getElementById("btn-ipc-quitar");
+  if(b) b.style.display = Object.keys(IPC_EXTRA).length ? "" : "none";
+}
+
+function quitarIpc(){
+  Object.keys(IPC_EXTRA).forEach(k => {
+    if(IPC_BASE[k] == null) delete IPC[k]; else IPC[k] = IPC_BASE[k];
+  });
+  IPC_EXTRA = {};
+  try { localStorage.removeItem("ipc-extra"); } catch(e){ /* nada */ }
+  pintaBotonIpc(); agrega(); render();
+  estado("IPC importado eliminado.");
+}
 
 /* ============================ almacenamiento ============================ */
 const DB_NAME = "panel-nominas", DB_STORE = "recibos";
@@ -1590,7 +1653,7 @@ document.getElementById("btn-demo").onclick = async ()=>{
 })();
 
 document.getElementById("btn-json").onclick = ()=>{
-  const datos = {version:1, generado:new Date().toISOString(), recibos:RECIBOS};
+  const datos = {version:1, generado:new Date().toISOString(), recibos:RECIBOS, ipc:IPC_EXTRA};
   const blob = new Blob([JSON.stringify(datos,null,1)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -1604,6 +1667,13 @@ document.getElementById("fichero-json").onchange = async e=>{
     const d = JSON.parse(await f.text());
     const lista = Array.isArray(d) ? d : (d.recibos||[]);
     const buenos = lista.filter(r=>r.id && r.anio && r.mes);
+    if(d.ipc && typeof d.ipc === "object"){
+      const errIpc = validarIpc(d.ipc);
+      if(!errIpc){
+        Object.keys(d.ipc).forEach(k => { IPC[k] = d.ipc[k]; IPC_EXTRA[k] = d.ipc[k]; });
+        try { localStorage.setItem("ipc-extra", JSON.stringify(IPC_EXTRA)); } catch(e2){ /* nada */ }
+      }
+    }
     await guardaRecibos(buenos);
     RECIBOS = await leeRecibos();
     agrega(); render();
@@ -1611,6 +1681,21 @@ document.getElementById("fichero-json").onchange = async e=>{
   }catch(err){ estado("No se ha podido leer la copia: "+err.message); }
   e.target.value = "";
 };
+document.getElementById("fichero-ipc").onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const obj = parseaIpc(await f.text());
+    const err = validarIpc(obj);
+    if(err){ estado("IPC rechazado: " + err); e.target.value = ""; return; }
+    Object.keys(obj).forEach(k => { IPC[k] = obj[k]; IPC_EXTRA[k] = obj[k]; });
+    try { localStorage.setItem("ipc-extra", JSON.stringify(IPC_EXTRA)); } catch(e2){ /* nada */ }
+    pintaBotonIpc(); agrega(); render();
+    const ks = Object.keys(IPC).sort();
+    estado("IPC cargado: " + Object.keys(obj).length + " meses · la serie llega hasta " + ks[ks.length - 1]);
+  }catch(err){ estado("No se ha podido leer el IPC: " + err.message); }
+  e.target.value = "";
+};
+
 document.getElementById("btn-vaciar").onclick = async ()=>{
   if(!confirm("¿Borrar todos los recibos guardados en este navegador?")) return;
   await borraTodo();
@@ -1637,6 +1722,7 @@ addEventListener("scroll", hideTip, {passive:true});
   }catch(e){
     estado("Este navegador no permite guardar datos locales: "+e.message);
   }
+  pintaBotonIpc();
   agrega();
   render();
 })();
