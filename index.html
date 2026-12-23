@@ -218,6 +218,9 @@ table.tabla-guia code{font-size:11px}
         <h2>Neto nominal frente a neto real (IPC de España)</h2>
         <div class="ctrl">
           <span id="ipc-estado" class="nota" style="font-size:11.5px"></span>
+          <span class="ctrl" id="ipc-modo">
+            <button data-modo="anual">Anual</button><button data-modo="mes">Mensual</button>
+          </span>
           <label class="btn" for="fichero-ipc" title="Acepta CSV de líneas AAAA-MM;índice o JSON de pares mes-índice">Cargar IPC</label>
           <input type="file" id="fichero-ipc" accept=".json,.csv,.txt" style="display:none">
           <button id="btn-ipc-quitar" style="display:none" onclick="quitarIpc()">Quitar IPC</button>
@@ -1632,23 +1635,51 @@ function render(){
 
   // IPC
   const sReal = XS.map(i=>getM(i,"netoReal"));
-  const ipcSerie = [
-    {k:"neto", t:"Neto nominal (mes)", c:"var(--bruto)", data:sNeto, opacity:.55, w:1.2},
-    {k:"neto_real", t:"Neto real (mes)", c:"var(--neto)", data:sReal, opacity:.45, w:1.2},
-    {k:"neto_real_mm", t:"Neto real · media 12 meses", c:"var(--dpo)", data:mm12(sReal), w:2.6},
-  ];
-  leyenda(document.getElementById("ley-ipc"), ipcSerie, render);
-  lineas(document.getElementById("c-ipc"), {
-    xs:XS, series:ipcSerie.map(s=>({...s, on:VIS[s.k]})),
-    tipHTML: k => {
-      const i=XS[k], m=PORCLAVE.get(i);
-      if(!m) return `<b>${MES[i%12]} de ${Math.floor(i/12)}</b><div class="vacio">sin recibo</div>`;
-      return `<b>${MES[m.m-1]} de ${m.y}</b><table>
-        <tr><td class="k">Neto nominal</td><td>${eur(m.neto)}</td></tr>
-        <tr><td class="k">Neto real</td><td><b>${eur(m.netoReal)}</b></td></tr>
-        <tr><td class="k">IPC</td><td>${num2(m.ipc)}</td></tr></table>`;
-    }
+  const botonesIpc = document.querySelectorAll("#ipc-modo button");
+  botonesIpc.forEach(b=>{
+    b.classList.toggle("on", b.dataset.modo === IPC_MODO);
+    b.onclick = ()=>{ IPC_MODO = b.dataset.modo;
+      try{ localStorage.setItem("ipc-modo", IPC_MODO); }catch(e){}
+      render(); };
   });
+
+  if(IPC_MODO === "mes"){
+    const ipcSerie = [
+      {k:"neto", t:"Neto nominal (mes)", c:"var(--bruto)", data:sNeto, opacity:.55, w:1.2},
+      {k:"neto_real", t:"Neto real (mes)", c:"var(--neto)", data:sReal, opacity:.45, w:1.2},
+      {k:"neto_real_mm", t:"Neto real · media 12 meses", c:"var(--dpo)", data:mm12(sReal), w:2.6},
+    ];
+    leyenda(document.getElementById("ley-ipc"), ipcSerie, render);
+    lineas(document.getElementById("c-ipc"), {
+      xs:XS, series:ipcSerie.map(s=>({...s, on:VIS[s.k]})),
+      tipHTML: k => {
+        const i=XS[k], m=PORCLAVE.get(i);
+        if(!m) return `<b>${MES[i%12]} de ${Math.floor(i/12)}</b><div class="vacio">sin recibo</div>`;
+        return `<b>${MES[m.m-1]} de ${m.y}</b><table>
+          <tr><td class="k">Neto nominal</td><td>${eur(m.neto)}</td></tr>
+          <tr><td class="k">Neto real</td><td><b>${eur(m.netoReal)}</b></td></tr>
+          <tr><td class="k">IPC</td><td>${num2(m.ipc)}</td></tr></table>`;
+      }
+    });
+  } else {
+    const anioSerie = [
+      {k:"a_neto", t:"Neto anual nominal", c:"var(--bruto)", data:ANIOS.map(a=>a.neto)},
+      {k:"neto_real", t:"Neto anual real (IPC)", c:"var(--neto)", data:ANIOS.map(a=>a.netoReal)},
+    ];
+    leyenda(document.getElementById("ley-ipc"), anioSerie, render);
+    barras(document.getElementById("c-ipc"), {
+      xs: ANIOS.map((a,i)=>i), etiqueta: i=>etqAnio(ANIOS[i]),
+      series: anioSerie.map(s=>({...s, on:VIS[s.k]})),
+      tipHTML: i => { const a=ANIOS[i];
+        return `<b>${a.year}</b> ${a.completo?"":'<span class="tag">incompleto</span>'}
+          <table>
+          <tr><td class="k">Neto nominal</td><td>${eur(a.neto)}</td></tr>
+          <tr><td class="k">Neto real</td><td><b>${eur(a.netoReal)}</b></td></tr>
+          <tr><td class="k">IPC medio</td><td>${num2(a.ipcMedio)}</td></tr>
+          ${a.varReal!=null?`<tr><td class="k">Variación real</td><td>${a.varReal>=0?"+":""}${a.varReal.toFixed(1)} %</td></tr>`:""}
+          </table>`; }
+    });
+  }
   {
     const infl = (primero && ultimo && primero !== ultimo && primero.ipcMedio && ultimo.ipcMedio)
       ? (ultimo.ipcMedio/primero.ipcMedio-1)*100 : null;
@@ -1833,6 +1864,9 @@ const CHECKS = [
   ["tope", "Tope legal", "base de cotización frente al tope máximo del año", "aviso"],
   ["lectura", "Lectura", "que todas las etiquetas de deducción se reconozcan", "info"]
 ];
+
+let IPC_MODO = "anual";
+try { IPC_MODO = localStorage.getItem("ipc-modo") || "anual"; } catch(e){ /* nada */ }
 
 let COSTE_MODO = "anio";
 try { COSTE_MODO = localStorage.getItem("coste-modo") || "anio"; } catch(e){ /* sin almacenamiento */ }
