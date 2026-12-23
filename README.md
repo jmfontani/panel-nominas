@@ -47,8 +47,9 @@ salarios o añadir años.
   líquido, con cada contingencia (tipo, importe y para qué sirve) tal como aparece en el documento.
 - **Coste empresa**: lo que cuesta el puesto (bruto más la cotización de la empresa) y cómo se
   reparte, con la parte de cada una de las contingencias a cargo de la empresa (contingencias
-  comunes, desempleo, formación, FOGASA, MEI) y la tuya. Si el recibo no trae la base de
-  cotización, se estima a partir de lo que te descuentan y se indica.
+  comunes, desempleo, formación, FOGASA, MEI) y la tuya. Se puede ver para el último recibo o
+  para el último año completo. Si el recibo no trae la base de cotización, se estima a partir de
+  lo que te descuentan y se indica.
 - **Verificación opcional** (casilla en la cabecera): comprueba que cada recibo cuadra consigo
   mismo —bruto menos deducciones igual a líquido, líneas de cotización frente al total de
   aportaciones, signos de los importes, líneas de devengo frente al total devengado, base de

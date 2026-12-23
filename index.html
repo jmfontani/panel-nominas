@@ -52,6 +52,7 @@ select,button,.btn{
 }
 button:hover,select:hover,.btn:hover{border-color:var(--mut)}
 button.primary{background:var(--bruto);border-color:var(--bruto);color:#fff;font-weight:600}
+button.on{background:var(--bruto);border-color:var(--bruto);color:#fff;font-weight:600}
 button.danger{color:var(--ded)}
 svg{display:block;width:100%}
 .tip{
@@ -284,7 +285,13 @@ table.tabla-guia code{font-size:11px}
   </div>
 
   <div class="card solo-con-datos" style="margin-top:16px">
-    <div class="top"><h2>Coste empresa: lo que cuesta tu puesto</h2></div>
+    <div class="top">
+      <h2>Coste empresa: lo que cuesta tu puesto</h2>
+      <div class="ctrl" id="coste-modo">
+        <button data-modo="recibo">Último recibo</button>
+        <button data-modo="anio">Último año</button>
+      </div>
+    </div>
     <div id="coste-empresa"></div>
   </div>
 
@@ -1562,7 +1569,7 @@ function render(){
     }
   });
   {
-    const infl = (primero && ultimo && primero.ipcMedio && ultimo.ipcMedio)
+    const infl = (primero && ultimo && primero !== ultimo && primero.ipcMedio && ultimo.ipcMedio)
       ? (ultimo.ipcMedio/primero.ipcMedio-1)*100 : null;
     document.getElementById("nota-ipc").innerHTML = infl==null ? "" :
       `Entre los años completos ${primero.year} y ${ultimo.year} el IPC general medio subió ` +
@@ -1741,40 +1748,103 @@ const CHECKS = [
   ["lectura", "Lectura", "que todas las etiquetas de deducción se reconozcan", "info"]
 ];
 
+let COSTE_MODO = "anio";
+try { COSTE_MODO = localStorage.getItem("coste-modo") || "anio"; } catch(e){ /* sin almacenamiento */ }
+
+/* Calcula el coste empresa de un conjunto de recibos: bruto, cotización de la empresa,
+   IRPF, líquido y el desglose por contingencias. */
+function calculaCoste(lista){
+  const acc = { bruto:0, ss:0, irpf:0, neto:0, base:0, cotEmp:0, n:0, estimada:false,
+                emp: { cc:0, des:0, fp:0, fog:0, mei:0 } };
+  lista.forEach(function(r){
+    if(r.bruto == null) return;
+    const t = TASAS[r.anio] || TASA_BASE;
+    const pcts = (r.detalleDed || []).filter(function(d){
+      return ["cc","desempleo","formacion","mei","solidaridad"].indexOf(d.clave) >= 0 && d.pct != null;
+    });
+    const tasaTra = pcts.length ? pcts.reduce(function(a,d){ return a + d.pct; }, 0) : t.tra;
+    const ss = r.ss || 0;
+    let base = r.baseSS || 0;
+    if(!base && ss > 0 && tasaTra){ base = ss / (tasaTra / 100); acc.estimada = true; }
+    acc.bruto += r.bruto || 0;
+    acc.ss += ss;
+    acc.irpf += r.irpf || 0;
+    acc.neto += r.neto || 0;
+    acc.base += base;
+    if(base){
+      acc.emp.cc  += base * t.cc  / 100;
+      acc.emp.des += base * t.des / 100;
+      acc.emp.fp  += base * t.fp  / 100;
+      acc.emp.fog += base * t.fog / 100;
+      acc.emp.mei += base * t.mei / 100;
+    }
+    acc.n++;
+  });
+  acc.cotEmp = acc.emp.cc + acc.emp.des + acc.emp.fp + acc.emp.fog + acc.emp.mei;
+  ["bruto","ss","irpf","neto","base","cotEmp","emp"].forEach(function(k){
+    if(k === "emp") return;
+    acc[k] = Math.round(acc[k] * 100) / 100;
+  });
+  ["cc","des","fp","fog","mei"].forEach(function(k){ acc.emp[k] = Math.round(acc.emp[k]*100)/100; });
+  acc.coste = Math.round((acc.bruto + acc.cotEmp) * 100) / 100;
+  return acc;
+}
+
 function costeEmpresa(){
   const cont = document.getElementById("coste-empresa");
   if(!cont) return;
-  const orden = RECIBOS.slice().sort((a,b) =>
-    (a.anio*12 + a.mes) - (b.anio*12 + b.mes) || (a.archivo||"").localeCompare(b.archivo||""));
-  const conSs = orden.filter(r => (r.ss || 0) > 0);
-  const r = conSs.length ? conSs[conSs.length - 1] : null;
-  if(!r){
+  const botones = document.querySelectorAll("#coste-modo button");
+  botones.forEach(function(b){
+    b.classList.toggle("on", b.dataset.modo === COSTE_MODO);
+    b.onclick = function(){
+      COSTE_MODO = b.dataset.modo;
+      try { localStorage.setItem("coste-modo", COSTE_MODO); } catch(e){ /* nada */ }
+      costeEmpresa();
+    };
+  });
+
+  const orden = RECIBOS.slice().sort(function(a,b){
+    return (a.anio*12 + a.mes) - (b.anio*12 + b.mes) || (a.archivo||"").localeCompare(b.archivo||"");
+  });
+  const conSs = orden.filter(function(r){ return (r.ss || 0) > 0; });
+
+  let lista, etiqueta;
+  if(COSTE_MODO === "anio"){
+    const completos = ANIOS.filter(function(a){ return a.completo; });
+    const ultimo = MESES.length ? MESES[MESES.length-1] : null;
+    if(completos.length){
+      const y = completos[completos.length-1].year;
+      lista = conSs.filter(function(r){ return r.anio === y; });
+      etiqueta = "Año " + y + " · " + lista.length + " recibos";
+    } else if(ultimo){
+      const desde = ultimo.y*12 + ultimo.m - 11;
+      lista = conSs.filter(function(r){ return r.anio*12 + r.mes >= desde; });
+      etiqueta = "Últimos 12 meses";
+    } else {
+      lista = [];
+      etiqueta = "";
+    }
+    if(lista.length) etiqueta += " · hasta " + MES[ultimo.m-1] + " de " + ultimo.y;
+  } else {
+    const r = conSs.length ? conSs[conSs.length-1] : null;
+    lista = r ? [r] : [];
+    etiqueta = r ? MES[r.mes-1] + " de " + r.anio : "";
+  }
+
+  if(!lista.length){
     cont.innerHTML = '<div class="nota">Carga un recibo —o pulsa «Cargar la demo»— y aquí verás lo que ' +
       'cuesta tu puesto y cómo se reparte entre Seguridad Social, Hacienda y tu cuenta.</div>';
     return;
   }
-  const t = TASAS[r.anio] || TASA_BASE;
-  const bruto = r.bruto || 0, ss = r.ss || 0, irpf = r.irpf || 0, neto = r.neto || 0;
-  // tipo que aplica realmente el recibo, sumando los porcentajes de sus líneas
-  const pcts = (r.detalleDed || []).filter(function(d){
-    return ["cc", "desempleo", "formacion", "mei", "solidaridad"].indexOf(d.clave) >= 0 && d.pct != null;
-  });
-  const tasaTra = pcts.length ? pcts.reduce(function(a,d){ return a + d.pct; }, 0) : t.tra;
-  let base = r.baseSS || 0, baseEstimada = false;
-  if(!base && ss > 0 && tasaTra){
-    base = Math.round(ss / (tasaTra / 100) * 100) / 100;
-    baseEstimada = true;
-  }
-  const tasaEmp = t.cc + t.des + t.fp + t.fog + t.mei;
-  const cotEmp = Math.round(base * tasaEmp / 100 * 100) / 100;
-  const coste = Math.round((bruto + cotEmp) * 100) / 100;
-  const p = v => coste ? v / coste * 100 : 0;
-  const u1 = v => v.toLocaleString("es-ES", {minimumFractionDigits:1, maximumFractionDigits:1});
-  const segs = [[neto, "var(--neto)", "A tu cuenta"], [irpf, "var(--irpf)", "Hacienda"],
-                [ss, "var(--bruto)", "Tu cotización"], [cotEmp, "var(--base)", "Cotización de la empresa"]];
 
-  let html = '<div class="nota" style="margin-bottom:2px">' + MES[r.mes-1] + ' de ' + r.anio +
-    ' · bruto ' + eur(bruto) + '</div>';
+  const a = calculaCoste(lista);
+  const t = TASAS[lista[lista.length-1].anio] || TASA_BASE;
+  const p = function(v){ return a.coste ? v / a.coste * 100 : 0; };
+  const u1 = function(v){ return v.toLocaleString("es-ES", {minimumFractionDigits:1, maximumFractionDigits:1}); };
+  const segs = [[a.neto, "var(--neto)", "A tu cuenta"], [a.irpf, "var(--irpf)", "Hacienda"],
+                [a.ss, "var(--bruto)", "Tu cotización"], [a.cotEmp, "var(--base)", "Cotización de la empresa"]];
+
+  let html = '<div class="nota" style="margin-bottom:2px">' + etiqueta + ' · bruto ' + eur(a.bruto) + '</div>';
 
   html += '<div class="desglose"><div class="barra">' + segs.map(function(x){
     if(x[0] <= 0.005) return "";
@@ -1790,44 +1860,44 @@ function costeEmpresa(){
   html += '<div class="tres">';
 
   html += '<div class="bloque"><h4>Coste total para la empresa</h4>' +
-    '<div class="cifra">' + eur(coste) + '</div>' +
-    '<div class="pct">de cada 100 € de coste, ' + u1(p(ss + cotEmp)) + ' € son Seguridad Social</div>' +
-    '<div class="equ"><span class="chip">' + eur(bruto) + ' bruto</span><span class="vacio">+</span>' +
-    '<span class="chip">' + eur(cotEmp) + ' empresa</span><span class="vacio">=</span>' +
-    '<span class="chip">' + eur(coste) + '</span></div>' +
-    '<p style="margin-top:8px">Lo que la empresa paga por ti es el bruto más su parte de cotización. ' +
-    'Tú no ves ese segundo importe, pero es dinero que sale por tu puesto.</p></div>';
+    '<div class="cifra">' + eur(a.coste) + '</div>' +
+    '<div class="pct">de cada 100 € de coste, ' + u1(p(a.ss + a.cotEmp)) + ' € son Seguridad Social</div>' +
+    '<div class="equ"><span class="chip">' + eur(a.bruto) + ' bruto</span><span class="vacio">+</span>' +
+    '<span class="chip">' + eur(a.cotEmp) + ' empresa</span><span class="vacio">=</span>' +
+    '<span class="chip">' + eur(a.coste) + '</span></div>' +
+    '<p style="margin-top:8px">La empresa paga tu bruto más su parte de cotización. Tú no ves ese ' +
+    'segundo importe, pero es dinero que sale por tu puesto.</p></div>';
 
   html += '<div class="bloque"><h4>Seguridad Social</h4>' +
-    '<div class="cifra">' + eur(ss + cotEmp) + '</div>' +
-    '<div class="pct">' + u1(p(ss + cotEmp)) + ' % del coste total · base ' + eur(base) +
-    (baseEstimada ? ' (estimada)' : '') + '</div>' +
+    '<div class="cifra">' + eur(a.ss + a.cotEmp) + '</div>' +
+    '<div class="pct">' + u1(p(a.ss + a.cotEmp)) + ' % del coste · base ' + eur(a.base) +
+    (a.estimada ? ' (estimada)' : '') + '</div>' +
     '<table><thead><tr><th>Quién</th><th class="n">Tipo</th><th class="n">Importe</th></tr></thead><tbody>' +
-    '<tr><td>Empresa · contingencias comunes</td><td class="n">' + num2(t.cc) + ' %</td><td class="n">' + eur(Math.round(base*t.cc)/100) + '</td></tr>' +
-    '<tr><td>Empresa · desempleo</td><td class="n">' + num2(t.des) + ' %</td><td class="n">' + eur(Math.round(base*t.des)/100) + '</td></tr>' +
-    '<tr><td>Empresa · formación profesional</td><td class="n">' + num2(t.fp) + ' %</td><td class="n">' + eur(Math.round(base*t.fp)/100) + '</td></tr>' +
-    '<tr><td>Empresa · Fondo de Garantía Salarial</td><td class="n">' + num2(t.fog) + ' %</td><td class="n">' + eur(Math.round(base*t.fog)/100) + '</td></tr>' +
-    (t.mei ? '<tr><td>Empresa · MEI</td><td class="n">' + num2(t.mei) + ' %</td><td class="n">' + eur(Math.round(base*t.mei)/100) + '</td></tr>' : '') +
-    '<tr><td>Tú · lo que te descuentan</td><td class="n">' + num2(tasaTra) + ' %</td><td class="n">' + eur(ss) + '</td></tr>' +
+    '<tr><td>Empresa · contingencias comunes</td><td class="n">' + num2(t.cc) + ' %</td><td class="n">' + eur(a.emp.cc) + '</td></tr>' +
+    '<tr><td>Empresa · desempleo</td><td class="n">' + num2(t.des) + ' %</td><td class="n">' + eur(a.emp.des) + '</td></tr>' +
+    '<tr><td>Empresa · formación profesional</td><td class="n">' + num2(t.fp) + ' %</td><td class="n">' + eur(a.emp.fp) + '</td></tr>' +
+    '<tr><td>Empresa · Fondo de Garantía Salarial</td><td class="n">' + num2(t.fog) + ' %</td><td class="n">' + eur(a.emp.fog) + '</td></tr>' +
+    (a.emp.mei > 0 ? '<tr><td>Empresa · MEI</td><td class="n">' + num2(t.mei) + ' %</td><td class="n">' + eur(a.emp.mei) + '</td></tr>' : '') +
+    '<tr><td>Tú · lo que te descuentan</td><td class="n">' +
+    (a.base ? num2(a.ss / a.base * 100) + ' %' : '—') + '</td><td class="n">' + eur(a.ss) + '</td></tr>' +
     '</tbody></table>' +
-    '<p>La empresa paga ' + eur(cotEmp) + ' y tú ' + eur(ss) + ': ' +
-    (cotEmp ? u1(cotEmp / (cotEmp + ss) * 100) : "0") + ' % lo pone ella. Falta la tarifa de accidentes de ' +
-    'trabajo, que depende de la actividad y aquí no se suma.</p></div>';
+    '<p>La empresa paga ' + eur(a.cotEmp) + ' y tú ' + eur(a.ss) + ': ' +
+    (a.cotEmp + a.ss ? u1(a.cotEmp / (a.cotEmp + a.ss) * 100) : "0") + ' % lo pone ella. Falta la tarifa de ' +
+    'accidentes de trabajo, que depende de la actividad y aquí no se suma.</p></div>';
 
   html += '<div class="bloque"><h4>Hacienda y tu cuenta</h4>' +
-    '<div class="cifra">' + eur(irpf + neto) + '</div>' +
-    '<div class="pct">' + u1(p(irpf + neto)) + ' % del coste total</div>' +
-    '<div class="equ"><span class="chip">' + eur(irpf) + ' Hacienda</span><span class="vacio">+</span>' +
-    '<span class="chip">' + eur(neto) + ' a tu cuenta</span></div>' +
-    '<p style="margin-top:8px">Del coste total, ' + u1(p(irpf + neto)) + ' % va a personas o al Estado: ' +
-    u1(p(irpf)) + ' % a Hacienda como pago a cuenta y ' + u1(p(neto)) + ' % llega a tu cuenta. ' +
+    '<div class="cifra">' + eur(a.irpf + a.neto) + '</div>' +
+    '<div class="pct">' + u1(p(a.irpf + a.neto)) + ' % del coste total</div>' +
+    '<div class="equ"><span class="chip">' + eur(a.irpf) + ' Hacienda</span><span class="vacio">+</span>' +
+    '<span class="chip">' + eur(a.neto) + ' a tu cuenta</span></div>' +
+    '<p style="margin-top:8px">Del coste total, ' + u1(p(a.irpf + a.neto)) + ' % va a personas o al Estado: ' +
+    u1(p(a.irpf)) + ' % a Hacienda como pago a cuenta y ' + u1(p(a.neto)) + ' % llega a tu cuenta. ' +
     'Lo que queda hasta 100 es la Seguridad Social.</p></div>';
 
   html += '</div>';
-  if(baseEstimada){
-    html += '<div class="nota" style="margin-top:10px">Esta nómina no trae la base de cotización; ' +
-      'se ha estimado a partir de lo que te descuentan (' + num2(tasaTra) + ' %), así que la parte de la ' +
-      'empresa es aproximada.</div>';
+  if(a.estimada){
+    html += '<div class="nota" style="margin-top:10px">Algún recibo no trae la base de cotización; ' +
+      'se ha estimado a partir de lo que te descuentan, así que la parte de la empresa es aproximada.</div>';
   }
   cont.innerHTML = html;
 }
