@@ -182,6 +182,7 @@ table.tabla-guia code{font-size:11px}
       <input type="file" id="fichero-json" accept=".json" style="display:none">
       <label class="chk" title="Comprueba la coherencia interna de cada recibo">
         <input type="checkbox" id="chk-verif"> Verificación</label>
+      <span id="verif-res" class="nota" style="font-size:11.5px"></span>
       <button id="btn-vaciar" class="danger">Vaciar</button>
       <button id="tema">Tema claro</button>
     </div>
@@ -1083,7 +1084,12 @@ function pintaVerificacion(){
   const card = document.getElementById("card-verif");
   const cont = document.getElementById("verificacion");
   if(!card || !cont) return;
-  if(!VERIF){ card.style.display = "none"; return; }
+  if(!VERIF){
+    card.style.display = "none";
+    const r = document.getElementById("verif-res");
+    if(r) r.textContent = "";
+    return;
+  }
   card.style.display = "";
 
   const agg = {};
@@ -1094,6 +1100,14 @@ function pintaVerificacion(){
       else a.ko.push({ periodo: (r.mes ? MES[r.mes-1] + " " + r.anio : r.archivo), archivo: r.archivo, detalle: c.detalle });
     });
   });
+
+  const resumen = document.getElementById("verif-res");
+  if(!RECIBOS.length){
+    cont.innerHTML = '<div class="aviso-box">Carga algún recibo —o pulsa «Cargar la demo»— y aquí se ' +
+      'comprobará si cada uno cuadra consigo mismo.</div>';
+    if(resumen) resumen.textContent = "";
+    return;
+  }
 
   let totalOk = 0, totalKo = 0;
   let html = '<div class="aviso-box"><b>Esto es una lectura automática del recibo y puede equivocarse.</b> ' +
@@ -1130,6 +1144,10 @@ function pintaVerificacion(){
     ' Los recibos con incidencias llevan una marca en la tabla de recibos.</div>';
 
   cont.innerHTML = html;
+  if(resumen){
+    resumen.textContent = totalKo === 0 ? "todo cuadra" : totalKo + (totalKo === 1 ? " aviso" : " avisos");
+    resumen.style.color = totalKo === 0 ? "var(--neto)" : "var(--dpo)";
+  }
 }
 
 function desgloseNomina(){
@@ -1382,6 +1400,13 @@ document.getElementById("btn-demo").onclick = async ()=>{
     VERIF = chk.checked;
     try { localStorage.setItem("verif", VERIF ? "1" : "0"); } catch(e){ /* nada */ }
     render();
+    if(VERIF){
+      const card = document.getElementById("card-verif");
+      if(card){
+        const y = card.getBoundingClientRect().top + window.scrollY - 14;
+        window.scrollTo(0, y);
+      }
+    }
   };
 })();
 
