@@ -45,6 +45,10 @@ salarios o añadir años.
 - **Presión fiscal**: IRPF y cotización anuales, con el tipo medio de retención.
 - **Tu última nómina, línea a línea**: reparto del último recibo entre Seguridad Social, IRPF y
   líquido, con cada contingencia (tipo, importe y para qué sirve) tal como aparece en el documento.
+- **Coste empresa**: lo que cuesta el puesto (bruto más la cotización de la empresa) y cómo se
+  reparte, con la parte de cada una de las contingencias a cargo de la empresa (contingencias
+  comunes, desempleo, formación, FOGASA, MEI) y la tuya. Si el recibo no trae la base de
+  cotización, se estima a partir de lo que te descuentan y se indica.
 - **Verificación opcional** (casilla en la cabecera): comprueba que cada recibo cuadra consigo
   mismo —bruto menos deducciones igual a líquido, líneas de cotización frente al total de
   aportaciones, signos de los importes, líneas de devengo frente al total devengado, base de
